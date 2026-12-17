@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useState } from 'react';
 import { Animated, type DimensionValue, type StyleProp, type ViewStyle } from 'react-native';
 import { useTheme } from '@/theme';
 
@@ -12,7 +12,7 @@ export interface SkeletonProps {
 /** Pulsing placeholder. Hidden from screen readers; the parent announces "Cargando". */
 export function Skeleton({ width = '100%', height = 14, radius = 8, style }: SkeletonProps) {
   const t = useTheme();
-  const opacity = useRef(new Animated.Value(0.55)).current;
+  const [opacity] = useState(() => new Animated.Value(0.55));
   useEffect(() => {
     const loop = Animated.loop(
       Animated.sequence([

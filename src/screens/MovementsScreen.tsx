@@ -13,7 +13,6 @@ import {
   maskAccountNumber,
   monthLong,
   type Account,
-  type Card,
   type Currency,
   type DirectionFilter,
 } from '@/domain';
@@ -136,6 +135,7 @@ export function MovementsScreen({ accountId, cardId }: MovementsScreenProps) {
         onPressItem={(tx) => router.push({ pathname: '/transactions/[id]', params: { id: tx.id, accountId } })}
       />
       <FiltersSheet
+        key={sheetOpen ? 'filters-open' : 'filters-closed'}
         visible={sheetOpen}
         value={filters}
         currency={currency}

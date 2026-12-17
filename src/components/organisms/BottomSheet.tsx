@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Animated, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useResponsive } from '@/hooks/useResponsive';
@@ -21,7 +21,7 @@ export function BottomSheet({ visible, onClose, title, children, footer, accent,
   const t = useTheme();
   const insets = useSafeAreaInsets();
   const { height, maxWidth } = useResponsive();
-  const y = useRef(new Animated.Value(400)).current;
+  const [y] = useState(() => new Animated.Value(400));
 
   useEffect(() => {
     if (visible) Animated.spring(y, { toValue: 0, useNativeDriver: true, bounciness: 3 }).start();

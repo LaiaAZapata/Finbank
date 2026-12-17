@@ -17,9 +17,9 @@ export function makeRepository(opts: { failureRate?: number } = {}) {
   return { bank, repository: new LocalBankRepository({ bank, latency: [0, 0], failureRate: opts.failureRate ?? 0 }) };
 }
 
-export function renderWithProviders(ui: ReactElement, { repository = makeRepository().repository }: { repository?: BankRepository } = {}) {
-  const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: Infinity }, mutations: { retry: false } } });
-  const result = render(
+export async function renderWithProviders(ui: ReactElement, { repository = makeRepository().repository }: { repository?: BankRepository } = {}) {
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: Infinity }, mutations: { retry: false, gcTime: Infinity } } });
+  const result = await render(
     <SafeAreaProvider initialMetrics={metrics}>
       <RepositoryProvider repository={repository}>
         <QueryClientProvider client={client}>

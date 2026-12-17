@@ -7,7 +7,7 @@ import { AppText } from '../atoms';
 /** Rotating 6-digit FinToken code with a 30 s progress bar. */
 export function TokenCode({ seed, large }: { seed: number; large?: boolean }) {
   const t = useTheme();
-  const [now, setNow] = useState(Date.now());
+  const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
     const id = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(id);

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { isValidISODate, parseAmount, type Currency, type DatePreset, type DirectionFilter } from '@/domain';
 import { EMPTY_FILTERS, type FilterState } from '@/hooks/useTransactionFilters';
@@ -29,21 +29,15 @@ const PRESETS: { key: DatePreset; label: string }[] = [
 
 type Errors = Partial<Record<'dateFrom' | 'dateTo' | 'min' | 'max', string>>;
 
-/** Filters for one account's movements. No account filter: the account was chosen before. */
+/**
+ * Filters for one account's movements. No account filter: the account was chosen before.
+ * The parent remounts it (key) each time it opens, so the draft always starts from `value`.
+ */
 export function FiltersSheet({ visible, value, currency, onApply, onClose }: FiltersSheetProps) {
   const [draft, setDraft] = useState<FilterState>(value);
   const [min, setMin] = useState(value.minAmount?.toString() ?? '');
   const [max, setMax] = useState(value.maxAmount?.toString() ?? '');
   const [errors, setErrors] = useState<Errors>({});
-
-  useEffect(() => {
-    if (visible) {
-      setDraft(value);
-      setMin(value.minAmount?.toString() ?? '');
-      setMax(value.maxAmount?.toString() ?? '');
-      setErrors({});
-    }
-  }, [visible, value]);
 
   const apply = () => {
     const next: Errors = {};
