@@ -67,7 +67,7 @@ export function secondsLeft(at: number = Date.now(), period = 30): number {
 
 /** Demo-only PIN fingerprint (FNV-1a salted with the token seed). */
 export function hashPin(pin: string, seed: number): string {
-  let h = 0x811c9dc5 ^ seed;
+  let h = 0x811c9dc5;
   for (const ch of `${seed}:${pin}`) {
     h ^= ch.charCodeAt(0);
     h = Math.imul(h, 0x01000193) >>> 0;
