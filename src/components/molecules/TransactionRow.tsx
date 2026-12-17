@@ -11,19 +11,24 @@ export interface TransactionRowProps {
   currency: Currency;
   onPress?: (tx: Transaction) => void;
   variant?: 'row' | 'tile';
+  /** True when shown under a day header. */
+  grouped?: boolean;
 }
 
 /**
  * Only an income (↙) or outcome (↗) arrow: the app can't reliably know a merchant's category,
  * so there are no category icons. The subtitle shows how the money moved.
  */
-function TransactionRowBase({ transaction: tx, accountId, currency, onPress, variant = 'row' }: TransactionRowProps) {
+function TransactionRowBase({ transaction: tx, accountId, currency, onPress, variant = 'row', grouped }: TransactionRowProps) {
   const t = useTheme();
   const dir = directionFor(tx, accountId);
   const isIn = dir === 'in';
   const amount = formatMoney(isIn ? tx.amount : -tx.amount, currency, { sign: true });
   const title = tx.counterparty || tx.description;
-  const meta = `${channelLabel(tx)} · ${formatDate(tx.date)}`;
+  // In the grouped list the day header already shows the date, so rows show the time instead.
+  const d = new Date(tx.date);
+  const time = `${d.getHours() % 12 || 12}:${String(d.getMinutes()).padStart(2, '0')} ${d.getHours() < 12 ? 'a. m.' : 'p. m.'}`;
+  const meta = `${channelLabel(tx)} · ${variant === 'tile' || !grouped ? formatDate(tx.date) : time}`;
   const a11y = `${isIn ? 'Ingreso' : 'Gasto'} ${title}, ${amount}, ${meta}`;
 
   const icon = (

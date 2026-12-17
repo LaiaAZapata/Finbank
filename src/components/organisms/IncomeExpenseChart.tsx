@@ -91,15 +91,17 @@ export function IncomeExpenseChart({ data, currency, width, height = 150 }: Inco
       </View>
       {current ? (
         <View style={[styles.readout, { backgroundColor: t.surfaceAlt }]}>
-          <AppText variant="caption" tone="muted" style={styles.bold}>
+          <AppText variant="caption" tone="muted" style={[styles.bold, styles.readoutMonth]}>
             {monthLong(current.month)}
           </AppText>
-          <AppText variant="caption" tone="muted">
-            Ingresos <AppText variant="caption" style={styles.bold}>{formatMoney(current.income, currency)}</AppText>
-          </AppText>
-          <AppText variant="caption" tone="muted">
-            Gastos <AppText variant="caption" style={styles.bold}>{formatMoney(current.expense, currency)}</AppText>
-          </AppText>
+          <View style={styles.readoutCol}>
+            <AppText variant="caption" tone="muted">Ingresos</AppText>
+            <AppText variant="caption" style={styles.bold}>{formatMoney(current.income, currency)}</AppText>
+          </View>
+          <View style={styles.readoutCol}>
+            <AppText variant="caption" tone="muted">Gastos</AppText>
+            <AppText variant="caption" style={styles.bold}>{formatMoney(current.expense, currency)}</AppText>
+          </View>
         </View>
       ) : null}
     </View>
@@ -124,5 +126,7 @@ const styles = StyleSheet.create({
   months: { flexDirection: 'row' },
   month: { alignItems: 'center', paddingTop: 4, minHeight: 28 },
   bold: { fontFamily: 'Poppins_600SemiBold' },
-  readout: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: 8, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 8, marginTop: 6 },
+  readout: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 12, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 8, marginTop: 6 },
+  readoutMonth: { flexGrow: 1, textTransform: 'capitalize' },
+  readoutCol: { alignItems: 'flex-end' },
 });

@@ -119,7 +119,7 @@ export function TransactionList(props: TransactionListProps) {
             {item.label}
           </AppText>
         ) : (
-          <TransactionRow transaction={item.tx} accountId={accountId} currency={currency} onPress={onPressItem} variant={grid ? 'tile' : 'row'} />
+          <TransactionRow transaction={item.tx} accountId={accountId} currency={currency} onPress={onPressItem} variant={grid ? 'tile' : 'row'} grouped={!grid} />
         )
       }
       ListHeaderComponent={header}

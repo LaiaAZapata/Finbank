@@ -1,6 +1,6 @@
 import type { Account, Currency } from './entities';
 
-export const DAILY_LIMIT: Record<Currency, number> = { DOP: 150_000, USD: 2_500 };
+export const DAILY_LIMIT: Record<Currency, number> = { DOP: 50_000, USD: 1_000 };
 export const MAX_DESCRIPTION = 60;
 
 export interface TransferDestination {
@@ -9,6 +9,7 @@ export interface TransferDestination {
   name: string;
   number?: string;
   own: boolean;
+  bank?: string;
 }
 
 export interface TransferRequest {
@@ -48,8 +49,13 @@ export interface TransferValidationInput {
 
 export type FieldErrors = Partial<Record<'origin' | 'destination' | 'amount' | 'description', TransferErrorCode>>;
 
-/** Business rules for a transfer. Used by the form, the local repository and the mock server. */
-export function validateTransfer(input: TransferValidationInput): FieldErrors {
+/**
+ * Business rules for a transfer. Used by the form, the local repository and the mock server.
+ * The form skips the daily limit on purpose: that rule lives on the "bank" side, so a transfer
+ * over the limit reaches the server and comes back as a realistic error.
+ */
+export function validateTransfer(input: TransferValidationInput, opts: { enforceLimit?: boolean } = {}): FieldErrors {
+  const enforceLimit = opts.enforceLimit ?? true;
   const errors: FieldErrors = {};
   const { origin, destination, amount, description } = input;
   if (!origin) errors.origin = 'MISSING_ORIGIN';
@@ -61,7 +67,7 @@ export function validateTransfer(input: TransferValidationInput): FieldErrors {
   if (amount == null || !(amount > 0)) errors.amount = 'INVALID_AMOUNT';
   else if (origin) {
     if (amount > origin.balance) errors.amount = 'INSUFFICIENT_FUNDS';
-    else if (amount > DAILY_LIMIT[origin.currency]) errors.amount = 'LIMIT_EXCEEDED';
+    else if (enforceLimit && amount > DAILY_LIMIT[origin.currency]) errors.amount = 'LIMIT_EXCEEDED';
   }
   if (description.trim().length > MAX_DESCRIPTION) errors.description = 'DESCRIPTION_TOO_LONG';
   return errors;

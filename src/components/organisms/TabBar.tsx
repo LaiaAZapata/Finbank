@@ -6,7 +6,7 @@ import { fonts, radius, useTheme } from '@/theme';
 import { AppText, Icon, type IconName } from '../atoms';
 
 const TABS: Record<string, { icon: IconName; label: string }> = {
-  index: { icon: 'home', label: 'Inicio' },
+  home: { icon: 'home', label: 'Inicio' },
   products: { icon: 'grid', label: 'Productos' },
   spending: { icon: 'chart', label: 'Gastos' },
   profile: { icon: 'user', label: 'Perfil' },

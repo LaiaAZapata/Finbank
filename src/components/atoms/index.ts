@@ -9,3 +9,4 @@ export * from './Money';
 export * from './Skeleton';
 export * from './Surface';
 export * from './TextField';
+export * from './Avatar';

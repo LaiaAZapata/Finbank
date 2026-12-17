@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
-import { Alert, Image, RefreshControl, ScrollView, StyleSheet, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
+import { Alert, RefreshControl, ScrollView, StyleSheet, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import { router } from 'expo-router';
-import { AppText, IconButton, Money, Skeleton, Surface } from '@/components/atoms';
+import { AppText, Avatar, IconButton, Money, Skeleton, Surface } from '@/components/atoms';
 import { AccountCard, CreditCard, Dots, OpenAccountCard, QuickAction, SectionHeader, TransactionRow } from '@/components/molecules';
 import { ErrorState, IncomeExpenseChart, Screen, TransactionListSkeleton } from '@/components/organisms';
 import type { Card } from '@/domain';
@@ -48,7 +48,7 @@ export function HomeScreen() {
     <Screen hero refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={t.primary} />} testID="home-screen">
       <View style={styles.header}>
         {profile.data ? (
-          <Image source={{ uri: profile.data.avatar }} style={[styles.avatar, { borderColor: t.surface }]} accessibilityIgnoresInvertColors accessible={false} />
+          <Avatar uri={profile.data.avatar} name={profile.data.name} size={44} />
         ) : (
           <Skeleton width={44} height={44} radius={22} />
         )}
@@ -192,7 +192,6 @@ function useAccountForCard(card: Card | undefined) {
 
 const styles = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 12 },
-  avatar: { width: 44, height: 44, borderRadius: 22, borderWidth: 2 },
   hero: { padding: 16, gap: 4 },
   usd: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   divider: { height: 1, marginVertical: 12 },

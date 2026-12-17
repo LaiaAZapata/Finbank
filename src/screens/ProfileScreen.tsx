@@ -1,6 +1,6 @@
-import { Alert, Image, StyleSheet, Switch, View } from 'react-native';
+import { Alert, StyleSheet, Switch, View } from 'react-native';
 import { router } from 'expo-router';
-import { AppText, Chip, Icon, Money, Skeleton, Surface } from '@/components/atoms';
+import { AppText, Avatar, Chip, Icon, Money, Skeleton, Surface } from '@/components/atoms';
 import { ListItem, SectionHeader, TokenCode } from '@/components/molecules';
 import { ErrorState, Screen } from '@/components/organisms';
 import { formatDateTime, maskAccountNumber } from '@/domain';
@@ -49,7 +49,7 @@ export function ProfileScreen() {
         {p ? (
           <>
             <View style={styles.idRow}>
-              <Image source={{ uri: p.avatar }} style={styles.avatar} accessibilityIgnoresInvertColors accessible={false} />
+              <Avatar uri={p.avatar} name={p.name} size={64} />
               <View style={{ flex: 1 }}>
                 <AppText variant="h2" numberOfLines={1}>
                   {p.name}
@@ -162,7 +162,6 @@ const styles = StyleSheet.create({
   title: { paddingTop: 12, paddingBottom: 12 },
   identity: { padding: 16, gap: 14 },
   idRow: { flexDirection: 'row', alignItems: 'center', gap: 14 },
-  avatar: { width: 64, height: 64, borderRadius: 32 },
   qr: { flexDirection: 'row', alignItems: 'center', gap: 14, padding: 14, borderRadius: radius.md },
   block: { marginTop: 24 },
   list: { paddingHorizontal: 12, paddingVertical: 4 },

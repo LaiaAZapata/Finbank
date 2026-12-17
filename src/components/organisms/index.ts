@@ -5,3 +5,4 @@ export * from './Screen';
 export * from './StateView';
 export * from './TabBar';
 export * from './TransactionList';
+export * from './Keypad';
