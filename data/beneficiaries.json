@@ -1,0 +1,29 @@
+[
+  {
+    "id": "ben-001",
+    "ownerId": "usr-001",
+    "name": "Luis Peña",
+    "bank": "FinBank",
+    "accountId": "ext-luis",
+    "number": "9600998812",
+    "currency": "DOP"
+  },
+  {
+    "id": "ben-002",
+    "ownerId": "usr-001",
+    "name": "Ana Rosario",
+    "bank": "Banco Popular",
+    "accountId": "ext-ana",
+    "number": "7812004431",
+    "currency": "DOP"
+  },
+  {
+    "id": "ben-003",
+    "ownerId": "usr-001",
+    "name": "Marcos Díaz",
+    "bank": "FinBank",
+    "accountId": "ext-marcos",
+    "number": "9600551270",
+    "currency": "USD"
+  }
+]

@@ -1,0 +1,29 @@
+[
+  {
+    "id": "acc-001",
+    "balance": 84250.75,
+    "currency": "DOP",
+    "type": "ahorros",
+    "ownerId": "usr-001",
+    "number": "9600214587",
+    "alias": "Ahorros pesos"
+  },
+  {
+    "id": "acc-002",
+    "balance": 1320.4,
+    "currency": "USD",
+    "type": "ahorros",
+    "ownerId": "usr-001",
+    "number": "9600371142",
+    "alias": "Ahorros dólares"
+  },
+  {
+    "id": "acc-003",
+    "balance": 23610,
+    "currency": "DOP",
+    "type": "corriente",
+    "ownerId": "usr-001",
+    "number": "9610058823",
+    "alias": "Cuenta de tu tarjeta"
+  }
+]

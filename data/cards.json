@@ -1,0 +1,11 @@
+[
+  {
+    "id": "card-001",
+    "accountId": "acc-003",
+    "last4": "4821",
+    "holder": "CLAUDIA MARTINEZ",
+    "network": "visa",
+    "expiry": "08/29",
+    "creditLimit": 60000
+  }
+]
