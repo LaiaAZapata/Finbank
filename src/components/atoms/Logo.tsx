@@ -6,7 +6,11 @@ const MARK = `<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="23" 
 
 /** The FinBank mark: a lowercase "f" built from the brand arch. */
 export function LogoMark({ size = 40 }: { size?: number }) {
-  return <SvgXml xml={MARK} width={size} height={size} accessibilityLabel="FinBank" />;
+  return (
+    <View accessible accessibilityRole="image" accessibilityLabel="FinBank">
+      <SvgXml xml={MARK} width={size} height={size} />
+    </View>
+  );
 }
 
 export function Logo({ size = 36, color }: { size?: number; color?: string }) {
