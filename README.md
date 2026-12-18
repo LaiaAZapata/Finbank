@@ -19,6 +19,15 @@ npm start            # abre Expo; pulsa i (iOS), a (Android) o w (web)
 
 Así la app usa los **mocks JSON en memoria** (opción B del enunciado): no hace falta levantar nada más.
 
+### Si Expo Go se queda cargando en el teléfono
+
+Casi siempre es la red: el teléfono no llega a Metro en tu PC.
+
+1. **Usa el túnel** (funciona aunque estén en redes distintas): `npm run start:tunnel` y escanea el QR nuevo.
+2. Si prefieres la red local: teléfono y PC en **la misma Wi‑Fi** (no la de invitados), y permite Node.js en el **Firewall de Windows** para redes privadas (puerto 8081). Luego `npm run start:lan`.
+3. Expo Go debe ser compatible con **SDK 58** (actualízalo desde la tienda). Si no lo es, verás un error de versión, no una carga infinita.
+4. No uses `localhost` en `EXPO_PUBLIC_API_URL` desde el teléfono: usa la IP de tu PC.
+
 ### Con la API mock (opción A, JSON Server)
 
 ```bash
@@ -52,6 +61,7 @@ Los datos están en [`data/`](data) (`accounts.json`, `transactions.json`, `prof
 | Script | Qué hace |
 | --- | --- |
 | `npm start` / `npm run dev` | Expo / API + Expo |
+| `npm run start:tunnel` · `npm run start:lan` | Expo por túnel (cualquier red) · por red local |
 | `npm run api` | JSON Server con rutas propias |
 | `npm test` · `npm run test:coverage` | Jest + React Native Testing Library |
 | `npm run typecheck` · `npm run lint` | `tsc --noEmit` · ESLint (config Expo + React Compiler rules) |

@@ -29,6 +29,7 @@
     "zustand": "^5.1.0"
   },
   "devDependencies": {
+    "@expo/ngrok": "^4.1.3",
     "@testing-library/react-native": "^14.1.1",
     "@types/jest": "^30.0.0",
     "@types/json-server": "^0.14.8",
@@ -44,6 +45,8 @@
   },
   "scripts": {
     "start": "expo start",
+    "start:tunnel": "expo start --tunnel --clear",
+    "start:lan": "expo start --lan --clear",
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
