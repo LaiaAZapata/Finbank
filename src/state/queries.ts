@@ -5,6 +5,7 @@ import { useRepository } from './RepositoryContext';
 import { DEFAULT_PROFILE_ID, useSessionStore } from './sessionStore';
 
 export const queryKeys = {
+  profiles: ['profiles'] as const,
   profile: (id: string) => ['profile', id] as const,
   accounts: (ownerId: string) => ['accounts', ownerId] as const,
   cards: (ownerId: string) => ['cards', ownerId] as const,
@@ -17,6 +18,11 @@ export const queryKeys = {
 
 export function useProfileId(): string {
   return useSessionStore((s) => s.profileId) ?? DEFAULT_PROFILE_ID;
+}
+
+export function useProfiles() {
+  const repo = useRepository();
+  return useQuery({ queryKey: queryKeys.profiles, queryFn: () => repo.getProfiles() });
 }
 
 export function useProfile() {

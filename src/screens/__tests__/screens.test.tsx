@@ -6,12 +6,14 @@ import { ProfileScreen } from '@/screens/ProfileScreen';
 import { TransactionDetailScreen } from '@/screens/TransactionDetailScreen';
 import { TransferScreen } from '@/screens/TransferScreen';
 import { TransferResultScreen } from '@/screens/TransferResultScreen';
+import { useSessionStore } from '@/state/sessionStore';
 import { useTransferDraft } from '@/state/transferDraftStore';
 import { makeRepository, renderWithProviders } from '@/test/render';
 
 beforeEach(async () => {
   jest.clearAllMocks();
   await act(() => useTransferDraft.getState().reset());
+  await act(() => useSessionStore.getState().resetDevice());
 });
 
 describe('Home (integration)', () => {
@@ -21,6 +23,24 @@ describe('Home (integration)', () => {
     expect(screen.getByText('Mis cuentas')).toBeTruthy();
     expect(await screen.findByText('Movimientos •••• 4821')).toBeTruthy();
     expect(await screen.findByTestId('income-expense-chart')).toBeTruthy();
+  });
+
+  it('shows recent account movements for a profile without credit cards', async () => {
+    await act(() => useSessionStore.getState().signIn('usr-003'));
+    await renderWithProviders(<HomeScreen />);
+    expect(await screen.findByText('Mateo')).toBeTruthy();
+    expect(await screen.findByText('Últimos movimientos')).toBeTruthy();
+    expect(screen.queryByText('Tarjetas de crédito')).toBeNull();
+    expect((await screen.findAllByText(/Depósito familiar|Cajero FinBank|Depósito en ventanilla/)).length).toBeGreaterThan(0);
+  });
+
+  it('opens the profile switcher from the avatar', async () => {
+    await act(() => useSessionStore.getState().signIn());
+    await renderWithProviders(<HomeScreen />);
+    await fireEvent.press(await screen.findByTestId('home-avatar'));
+    await fireEvent.press(await screen.findByTestId('profile-option-usr-002'));
+    expect(await screen.findByText('Estudio Creativo CM')).toBeTruthy();
+    expect(await screen.findByText('Movimientos •••• 7305')).toBeTruthy();
   });
 
   it('shows an error with retry when the API is down', async () => {
@@ -130,7 +150,24 @@ describe('Transfer (integration)', () => {
 });
 
 describe('Profile (integration)', () => {
-  it('shows the single profile with email and associated accounts', async () => {
+  it('switches the active profile and shows only its accounts', async () => {
+    await act(() => useSessionStore.getState().signIn());
+    await act(() => useTransferDraft.getState().set({ fromAccountId: 'acc-001', amountText: '500' }));
+    await renderWithProviders(<ProfileScreen />);
+    expect(await screen.findByTestId('profile-kind')).toHaveTextContent('Perfil activo · Personal');
+    await fireEvent.press(screen.getByTestId('switch-profile'));
+    expect(await screen.findByTestId('profile-switcher')).toBeTruthy();
+    expect(screen.getByTestId('profile-option-usr-001')).toBeSelected();
+    await fireEvent.press(screen.getByTestId('profile-option-usr-002'));
+    await waitFor(() => expect(screen.getByTestId('profile-name')).toHaveTextContent('Estudio Creativo CM'));
+    expect(screen.getByTestId('profile-kind')).toHaveTextContent('Perfil activo · Empresa');
+    expect(await screen.findByText('Operaciones')).toBeTruthy();
+    expect(screen.queryByText('Ahorros dólares')).toBeNull();
+    expect(useSessionStore.getState().profileId).toBe('usr-002');
+    expect(useTransferDraft.getState().fromAccountId).toBeUndefined();
+  });
+
+  it('shows the profile with email and associated accounts', async () => {
     await renderWithProviders(<ProfileScreen />);
     expect(await screen.findByTestId('profile-email')).toHaveTextContent('claudia.martinez@finbank.do');
     expect(await screen.findByText('Ahorros dólares')).toBeTruthy();

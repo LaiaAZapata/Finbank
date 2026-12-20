@@ -1,9 +1,10 @@
 import { Alert, StyleSheet, Switch, View } from 'react-native';
 import { router } from 'expo-router';
-import { AppText, Avatar, Chip, Icon, Money, Skeleton, Surface } from '@/components/atoms';
+import { AppText, Avatar, Button, Chip, Icon, Money, Skeleton, Surface } from '@/components/atoms';
 import { ListItem, SectionHeader, TokenCode } from '@/components/molecules';
-import { ErrorState, Screen } from '@/components/organisms';
-import { formatDateTime, maskAccountNumber } from '@/domain';
+import { ErrorState, ProfileSwitcherSheet, Screen } from '@/components/organisms';
+import { PROFILE_KIND_LABEL, formatDateTime, maskAccountNumber } from '@/domain';
+import { useProfileSwitcher } from '@/hooks/useProfileSwitcher';
 import { useAccounts, usePreferencesStore, useProfile, useSessionStore, type ThemeMode } from '@/state';
 import { radius, useTheme } from '@/theme';
 
@@ -16,11 +17,14 @@ export function ProfileScreen() {
   const startedAt = useSessionStore((s) => s.startedAt);
   const signOut = useSessionStore((s) => s.signOut);
   const resetDevice = useSessionStore((s) => s.resetDevice);
+  const switcher = useProfileSwitcher();
 
   if (profile.isError && !profile.data) {
     return (
       <Screen hero>
         <ErrorState error={profile.error} onRetry={() => void profile.refetch()} />
+        <Button label="Cambiar de perfil" variant="ghost" size="md" icon="swap" onPress={switcher.open} />
+        <ProfileSwitcherSheet {...switcher.sheetProps} />
       </Screen>
     );
   }
@@ -49,9 +53,14 @@ export function ProfileScreen() {
         {p ? (
           <>
             <View style={styles.idRow}>
-              <Avatar uri={p.avatar} name={p.name} size={64} />
+              <Avatar uri={p.avatar || undefined} name={p.name} size={64} />
               <View style={{ flex: 1 }}>
-                <AppText variant="h2" numberOfLines={1}>
+                {p.kind ? (
+                  <AppText variant="caption" tone="primary" testID="profile-kind">
+                    Perfil activo · {PROFILE_KIND_LABEL[p.kind]}
+                  </AppText>
+                ) : null}
+                <AppText variant="h2" numberOfLines={1} testID="profile-name">
                   {p.name}
                 </AppText>
                 <AppText variant="caption" tone="muted" numberOfLines={1} testID="profile-email">
@@ -64,6 +73,7 @@ export function ProfileScreen() {
                 ) : null}
               </View>
             </View>
+            <Button label="Cambiar de perfil" variant="secondary" size="md" icon="swap" onPress={switcher.open} testID="switch-profile" />
             <View style={[styles.qr, { backgroundColor: t.surfaceAlt }]}>
               <Icon name="qr" size={40} color={t.text} strokeWidth={1.6} />
               <View style={{ flex: 1 }}>
@@ -151,6 +161,7 @@ export function ProfileScreen() {
           <ListItem icon="logout" title="Cerrar sesión" onPress={confirmSignOut} danger />
         </Surface>
       </View>
+      <ProfileSwitcherSheet {...switcher.sheetProps} />
       <AppText variant="caption" tone="subtle" align="center" style={styles.version}>
         FinBank 1.0.0 · demo técnica
       </AppText>

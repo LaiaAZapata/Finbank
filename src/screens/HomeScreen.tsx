@@ -1,12 +1,13 @@
 import { useMemo, useState } from 'react';
-import { Alert, RefreshControl, ScrollView, StyleSheet, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
+import { Alert, Pressable, RefreshControl, ScrollView, StyleSheet, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import { router } from 'expo-router';
 import { AppText, Avatar, IconButton, Money, Skeleton, Surface } from '@/components/atoms';
 import { AccountCard, CreditCard, Dots, OpenAccountCard, QuickAction, SectionHeader, TransactionRow } from '@/components/molecules';
-import { ErrorState, IncomeExpenseChart, Screen, TransactionListSkeleton } from '@/components/organisms';
-import type { Card } from '@/domain';
+import { ErrorState, IncomeExpenseChart, ProfileSwitcherSheet, Screen, TransactionListSkeleton } from '@/components/organisms';
+import type { Account, Card } from '@/domain';
+import { useProfileSwitcher } from '@/hooks/useProfileSwitcher';
 import { useResponsive } from '@/hooks/useResponsive';
-import { useAccounts, useCards, useMonthlySummary, usePreferencesStore, useProfile, useRecentTransactions } from '@/state';
+import { useAccounts, useCards, useMonthlySummary, usePreferencesStore, useProfile, useProfileId, useRecentTransactions } from '@/state';
 import { radius, useTheme } from '@/theme';
 
 export function HomeScreen() {
@@ -20,12 +21,17 @@ export function HomeScreen() {
   const summary = useMonthlySummary(dopAccounts, compact ? 4 : 6);
   const hideBalances = usePreferencesStore((s) => s.hideBalances);
   const toggleBalances = usePreferencesStore((s) => s.toggleBalances);
-  const [cardIndex, setCardIndex] = useState(0);
+  const profileId = useProfileId();
+  const switcher = useProfileSwitcher();
+  // The visible card resets to the first one when the active profile changes.
+  const [cardState, setCardState] = useState({ profileId, index: 0 });
+  const cardIndex = cardState.profileId === profileId ? cardState.index : 0;
+  const setCardIndex = (index: number) => setCardState({ profileId, index });
 
   const totalDop = dopAccounts?.reduce((sum, a) => sum + a.balance, 0) ?? 0;
   const totalUsd = accounts.data?.filter((a) => a.currency === 'USD').reduce((sum, a) => sum + a.balance, 0) ?? 0;
   const accountCardWidth = Math.min(220, contentWidth * 0.72);
-  const firstName = profile.data?.name.split(' ')[0] ?? '';
+  const greetingName = profile.data ? (profile.data.kind === 'empresa' ? profile.data.name : (profile.data.name.split(' ')[0] ?? '')) : '';
 
   const refreshing = accounts.isRefetching || cards.isRefetching;
   const onRefresh = () => {
@@ -48,7 +54,9 @@ export function HomeScreen() {
     <Screen hero refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={t.primary} />} testID="home-screen">
       <View style={styles.header}>
         {profile.data ? (
-          <Avatar uri={profile.data.avatar} name={profile.data.name} size={44} />
+          <Pressable onPress={switcher.open} accessibilityRole="button" accessibilityLabel="Cambiar de perfil" hitSlop={6} testID="home-avatar">
+            <Avatar uri={profile.data.avatar || undefined} name={profile.data.name} size={44} />
+          </Pressable>
         ) : (
           <Skeleton width={44} height={44} radius={22} />
         )}
@@ -57,7 +65,7 @@ export function HomeScreen() {
             Hola,
           </AppText>
           <AppText variant="h2" numberOfLines={1}>
-            {firstName || ' '}
+            {greetingName || ' '}
           </AppText>
         </View>
         <IconButton icon={hideBalances ? 'eyeOff' : 'eye'} label={hideBalances ? 'Mostrar saldos' : 'Ocultar saldos'} onPress={toggleBalances} />
@@ -102,6 +110,7 @@ export function HomeScreen() {
           </View>
         ) : (
           <ScrollView
+            key={profileId}
             horizontal
             showsHorizontalScrollIndicator={false}
             snapToInterval={accountCardWidth + 12}
@@ -129,6 +138,7 @@ export function HomeScreen() {
         <View style={styles.block}>
           <SectionHeader title="Tarjetas de crédito" />
           <ScrollView
+            key={profileId}
             horizontal
             pagingEnabled
             showsHorizontalScrollIndicator={false}
@@ -147,25 +157,67 @@ export function HomeScreen() {
         <View style={styles.block}>
           <Skeleton height={contentWidth * 0.62} radius={20} />
         </View>
+      ) : accounts.data?.[0] ? (
+        // A profile without credit cards (e.g. a child's account) still gets its recent movements.
+        <View style={styles.block}>
+          <AccountMovements account={accounts.data[0]} />
+        </View>
       ) : null}
+      <ProfileSwitcherSheet {...switcher.sheetProps} />
     </Screen>
   );
 }
 
 /** Movements of the card being shown: "the card leads", the list follows it. */
 function CardMovements({ card }: { card: Card | undefined }) {
-  const t = useTheme();
   const { account } = useAccountForCard(card);
-  const recent = useRecentTransactions(card?.accountId, 4);
   if (!card) return null;
   return (
-    <View style={[styles.attached, { backgroundColor: t.surface, borderColor: t.border }]} testID="card-movements">
-      <View style={[styles.notch, { backgroundColor: t.surface, borderColor: t.border }]} />
-      <SectionHeader
-        title={`Movimientos •••• ${card.last4}`}
-        action="Ver todos"
-        onAction={() => router.push({ pathname: '/accounts/[id]', params: { id: card.accountId, cardId: card.id } })}
-      />
+    <RecentMovements
+      title={`Movimientos •••• ${card.last4}`}
+      accountId={card.accountId}
+      currency={account?.currency ?? 'DOP'}
+      onSeeAll={() => router.push({ pathname: '/accounts/[id]', params: { id: card.accountId, cardId: card.id } })}
+      testID="card-movements"
+      notch
+    />
+  );
+}
+
+/** Recent movements of an account, for profiles that have no credit card. */
+function AccountMovements({ account }: { account: Account }) {
+  return (
+    <RecentMovements
+      title="Últimos movimientos"
+      accountId={account.id}
+      currency={account.currency}
+      onSeeAll={() => router.push({ pathname: '/accounts/[id]', params: { id: account.id } })}
+      testID="account-movements"
+    />
+  );
+}
+
+function RecentMovements({
+  title,
+  accountId,
+  currency,
+  onSeeAll,
+  testID,
+  notch,
+}: {
+  title: string;
+  accountId: string;
+  currency: Account['currency'];
+  onSeeAll: () => void;
+  testID: string;
+  notch?: boolean;
+}) {
+  const t = useTheme();
+  const recent = useRecentTransactions(accountId, 4);
+  return (
+    <View style={[styles.attached, !notch && { marginTop: 0 }, { backgroundColor: t.surface, borderColor: t.border }]} testID={testID}>
+      {notch ? <View style={[styles.notch, { backgroundColor: t.surface, borderColor: t.border }]} /> : null}
+      <SectionHeader title={title} action="Ver todos" onAction={onSeeAll} />
       {recent.isLoading ? (
         <TransactionListSkeleton rows={3} />
       ) : recent.isError ? (
@@ -175,9 +227,9 @@ function CardMovements({ card }: { card: Card | undefined }) {
           <TransactionRow
             key={tx.id}
             transaction={tx}
-            accountId={card.accountId}
-            currency={account?.currency ?? 'DOP'}
-            onPress={() => router.push({ pathname: '/transactions/[id]', params: { id: tx.id, accountId: card.accountId } })}
+            accountId={accountId}
+            currency={currency}
+            onPress={() => router.push({ pathname: '/transactions/[id]', params: { id: tx.id, accountId } })}
           />
         ))
       )}

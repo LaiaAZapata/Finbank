@@ -2,7 +2,7 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { persistStorage } from './storage';
 
-/** The spec's single demo profile. The store keeps an id so more profiles would fit later. */
+/** Profile used on the very first sign-in; afterwards the last active profile is kept. */
 export const DEFAULT_PROFILE_ID = 'usr-001';
 
 export interface FinToken {
@@ -15,12 +15,17 @@ export interface FinToken {
 }
 
 interface SessionState {
+  /** Active profile while signed in (null = signed out). */
   profileId: string | null;
+  /** Last active profile, kept after sign-out so the next sign-in returns to it. */
+  lastProfileId: string | null;
   startedAt: string | null;
   token: FinToken | null;
   hasHydrated: boolean;
   signIn: (profileId?: string) => void;
   signOut: () => void;
+  /** Changes the active profile without signing out. */
+  switchProfile: (profileId: string) => void;
   activateToken: (opts: { biometrics: boolean; pin: string; seed?: number }) => void;
   resetDevice: () => void;
   setHydrated: () => void;
@@ -28,24 +33,32 @@ interface SessionState {
 
 export const useSessionStore = create<SessionState>()(
   persist(
-    (set) => ({
+    (set, get) => ({
       profileId: null,
+      lastProfileId: null,
       startedAt: null,
       token: null,
       hasHydrated: false,
-      signIn: (profileId = DEFAULT_PROFILE_ID) => set({ profileId, startedAt: new Date().toISOString() }),
+      signIn: (profileId) => {
+        const id = profileId ?? get().lastProfileId ?? DEFAULT_PROFILE_ID;
+        set({ profileId: id, lastProfileId: id, startedAt: new Date().toISOString() });
+      },
       signOut: () => set({ profileId: null, startedAt: null }),
+      switchProfile: (profileId) => {
+        if (!get().profileId) return;
+        set({ profileId, lastProfileId: profileId });
+      },
       activateToken: ({ biometrics, pin, seed }) => {
         const s = seed ?? Math.floor(Math.random() * 1_000_000_000);
         set({ token: { seed: s, activatedAt: new Date().toISOString(), biometrics, pinHash: hashPin(pin, s) } });
       },
-      resetDevice: () => set({ profileId: null, startedAt: null, token: null }),
+      resetDevice: () => set({ profileId: null, lastProfileId: null, startedAt: null, token: null }),
       setHydrated: () => set({ hasHydrated: true }),
     }),
     {
       name: 'finbank.session',
       storage: persistStorage,
-      partialize: ({ profileId, startedAt, token }) => ({ profileId, startedAt, token }),
+      partialize: ({ profileId, lastProfileId, startedAt, token }) => ({ profileId, lastProfileId, startedAt, token }),
       onRehydrateStorage: () => (state) => state?.setHydrated(),
     },
   ),

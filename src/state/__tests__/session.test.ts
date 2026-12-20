@@ -22,6 +22,22 @@ describe('session store', () => {
     expect(verifyPin(s.token!, '0000')).toBe(false);
   });
 
+  it('switches the active profile and remembers it after signing out', async () => {
+    const s = () => useSessionStore.getState();
+    await act(() => s().switchProfile('usr-002'));
+    expect(s().profileId).toBeNull(); // ignored while signed out
+    await act(() => s().signIn());
+    expect(s().profileId).toBe('usr-001');
+    await act(() => s().switchProfile('usr-002'));
+    expect(s().profileId).toBe('usr-002');
+    await act(() => s().signOut());
+    await act(() => s().signIn());
+    expect(s().profileId).toBe('usr-002');
+    await act(() => s().resetDevice());
+    await act(() => s().signIn());
+    expect(s().profileId).toBe('usr-001');
+  });
+
   it('reset removes the token from the device', async () => {
     await act(() => useSessionStore.getState().activateToken({ biometrics: false, pin: '1357' }));
     await act(() => useSessionStore.getState().resetDevice());
