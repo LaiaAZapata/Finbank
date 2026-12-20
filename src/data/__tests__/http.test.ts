@@ -59,6 +59,13 @@ describe('HttpBankRepository', () => {
     await expect(bad.getProfile('usr-001')).rejects.toMatchObject({ kind: 'parse' });
   });
 
+  it('lists the profiles from /profiles', async () => {
+    const fetchImpl = jest.fn(() => response(200, [profile, { ...profile, id: 'usr-002', kind: 'empresa' }]));
+    const repo = new HttpBankRepository(new HttpClient({ baseUrl: 'http://api', fetchImpl: fetchImpl as unknown as typeof fetch }));
+    expect((await repo.getProfiles()).map((p) => p.id)).toEqual(['usr-001', 'usr-002']);
+    expect((fetchImpl.mock.calls[0] as unknown as [string])[0]).toBe('http://api/profiles');
+  });
+
   it('sends search filters to the custom search route', async () => {
     const fetchImpl = jest.fn(() => response(200, { items: [], page: 1, pageSize: 20, total: 0, hasMore: false }));
     const repo = new HttpBankRepository(new HttpClient({ baseUrl: 'http://api', fetchImpl: fetchImpl as unknown as typeof fetch }));

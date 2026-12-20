@@ -25,5 +25,32 @@
     "accountId": "ext-marcos",
     "number": "9600551270",
     "currency": "USD"
+  },
+  {
+    "id": "ben-004",
+    "ownerId": "usr-002",
+    "name": "Imprenta Lux",
+    "bank": "Banreservas",
+    "accountId": "ext-imprenta",
+    "number": "2400318876",
+    "currency": "DOP"
+  },
+  {
+    "id": "ben-005",
+    "ownerId": "usr-002",
+    "name": "Carla Jiménez (freelance)",
+    "bank": "FinBank",
+    "accountId": "ext-carla",
+    "number": "9600447719",
+    "currency": "DOP"
+  },
+  {
+    "id": "ben-006",
+    "ownerId": "usr-003",
+    "name": "Mamá (Claudia Martínez)",
+    "bank": "FinBank",
+    "accountId": "acc-001",
+    "number": "9600214587",
+    "currency": "DOP"
   }
 ]

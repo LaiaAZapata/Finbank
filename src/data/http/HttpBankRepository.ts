@@ -24,6 +24,11 @@ function parse<T>(schema: z.ZodType<T>, data: unknown): T {
 export class HttpBankRepository implements BankRepository {
   constructor(private readonly http: HttpClient) {}
 
+  async getProfiles() {
+    const { data } = await this.http.get<unknown>('/profiles');
+    return parse(z.array(UserProfileSchema), data);
+  }
+
   async getProfile(profileId: string) {
     const { data } = await this.http.get<unknown>(`/profiles/${encodeURIComponent(profileId)}`);
     return parse(UserProfileSchema, data);

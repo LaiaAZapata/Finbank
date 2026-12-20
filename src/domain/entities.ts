@@ -24,6 +24,16 @@ export const AccountSchema = z.object({
 });
 export type Account = z.infer<typeof AccountSchema>;
 
+/** Extra: what kind of profile it is (shown in the profile switcher). */
+export const ProfileKindSchema = z.enum(['personal', 'empresa', 'menor']);
+export type ProfileKind = z.infer<typeof ProfileKindSchema>;
+
+export const PROFILE_KIND_LABEL: Record<ProfileKind, string> = {
+  personal: 'Personal',
+  empresa: 'Empresa',
+  menor: 'Cuenta infantil',
+};
+
 export const UserProfileSchema = z.object({
   id: z.string().min(1),
   name: z.string().min(1),
@@ -31,6 +41,7 @@ export const UserProfileSchema = z.object({
   avatar: z.string(),
   /** Extra: payment handle used on the profile QR. */
   handle: z.string().optional(),
+  kind: ProfileKindSchema.optional(),
 });
 export type UserProfile = z.infer<typeof UserProfileSchema>;
 

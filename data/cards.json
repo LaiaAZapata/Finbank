@@ -7,5 +7,14 @@
     "network": "visa",
     "expiry": "08/29",
     "creditLimit": 60000
+  },
+  {
+    "id": "card-002",
+    "accountId": "acc-004",
+    "last4": "7305",
+    "holder": "ESTUDIO CREATIVO CM",
+    "network": "mastercard",
+    "expiry": "03/30",
+    "creditLimit": 250000
   }
 ]

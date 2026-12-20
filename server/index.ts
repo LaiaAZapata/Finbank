@@ -2,7 +2,7 @@
  * FinBank mock API (Option A of the spec): JSON Server + two custom routes that reuse the
  * app's own domain logic, so filters, pagination and transfer rules match the app exactly.
  *
- *   GET  /profiles/:id, /accounts?ownerId=, /cards, /beneficiaries?ownerId=, /transactions/:id
+ *   GET  /profiles, /profiles/:id, /accounts?ownerId=, /cards, /beneficiaries?ownerId=, /transactions/:id
  *   GET  /transactions/search?accountId=&q=&direction=&type=&dateFrom=&dateTo=&minAmount=&maxAmount=&page=&pageSize=
  *   POST /transfers { fromAccountId, toAccountId, amount, description }
  *

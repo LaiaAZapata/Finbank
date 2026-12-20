@@ -37,6 +37,10 @@ export class LocalBankRepository implements BankRepository {
     return work();
   }
 
+  getProfiles() {
+    return this.simulate(() => this.bank.data.profiles.map((p) => ({ ...p })));
+  }
+
   getProfile(profileId: string) {
     return this.simulate(() => {
       const p = this.bank.data.profiles.find((x) => x.id === profileId);

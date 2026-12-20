@@ -7,6 +7,8 @@ import type { TransferRequest } from './transfer';
  * an HTTP one (JSON Server) and an in-memory one (bundled JSON mocks).
  */
 export interface BankRepository {
+  /** Profiles the signed-in user can act as (personal, business, a child's account…). */
+  getProfiles(): Promise<UserProfile[]>;
   getProfile(profileId: string): Promise<UserProfile>;
   getAccounts(ownerId: string): Promise<Account[]>;
   getCards(ownerId: string): Promise<Card[]>;

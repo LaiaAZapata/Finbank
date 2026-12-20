@@ -4,6 +4,22 @@
     "name": "Claudia Martínez",
     "email": "claudia.martinez@finbank.do",
     "avatar": "https://i.pravatar.cc/200?img=47",
-    "handle": "@claudiam"
+    "handle": "@claudiam",
+    "kind": "personal"
+  },
+  {
+    "id": "usr-002",
+    "name": "Estudio Creativo CM",
+    "email": "pagos@estudiocm.do",
+    "avatar": "",
+    "handle": "@estudiocm",
+    "kind": "empresa"
+  },
+  {
+    "id": "usr-003",
+    "name": "Mateo Martínez",
+    "email": "mateo.martinez@finbank.do",
+    "avatar": "https://i.pravatar.cc/200?img=12",
+    "kind": "menor"
   }
 ]

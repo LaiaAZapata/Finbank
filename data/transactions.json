@@ -1,5 +1,17 @@
 [
   {
+    "id": "tx-0321",
+    "date": "2026-12-16T20:34:00.000Z",
+    "reference": "FB-261216-IHF3",
+    "amount": 3900,
+    "type": "retiro",
+    "fromAccountId": "acc-004",
+    "toAccountId": "ext-adobe",
+    "description": "Adobe Creative Cloud",
+    "channel": "compra",
+    "counterparty": "Adobe Creative Cloud"
+  },
+  {
     "id": "tx-0217",
     "date": "2026-12-15T11:40:00.000Z",
     "reference": "FB-261215-0TXZ",
@@ -36,6 +48,30 @@
     "counterparty": "Ana Rosario"
   },
   {
+    "id": "tx-0320",
+    "date": "2026-12-13T20:59:00.000Z",
+    "reference": "FB-261213-IBB4",
+    "amount": 800,
+    "type": "retiro",
+    "fromAccountId": "acc-006",
+    "toAccountId": "ext-atm",
+    "description": "Retiro cajero",
+    "channel": "retiro_cajero",
+    "counterparty": "Cajero FinBank"
+  },
+  {
+    "id": "tx-0319",
+    "date": "2026-12-13T20:31:00.000Z",
+    "reference": "FB-261213-I575",
+    "amount": 3258.42,
+    "type": "retiro",
+    "fromAccountId": "acc-004",
+    "toAccountId": "ext-aws",
+    "description": "Amazon Web Services",
+    "channel": "compra",
+    "counterparty": "Amazon Web Services"
+  },
+  {
     "id": "tx-0214",
     "date": "2026-12-13T11:53:00.000Z",
     "reference": "FB-261213-0BM2",
@@ -48,6 +84,18 @@
     "counterparty": "Bravo"
   },
   {
+    "id": "tx-0318",
+    "date": "2026-12-12T18:37:00.000Z",
+    "reference": "FB-261212-HZ36",
+    "amount": 1450,
+    "type": "retiro",
+    "fromAccountId": "acc-004",
+    "toAccountId": "ext-google",
+    "description": "Google Workspace",
+    "channel": "compra",
+    "counterparty": "Google Workspace"
+  },
+  {
     "id": "tx-0213",
     "date": "2026-12-11T17:16:00.000Z",
     "reference": "FB-261211-05I3",
@@ -58,6 +106,18 @@
     "description": "Farmacia Carol",
     "channel": "compra",
     "counterparty": "Farmacia Carol"
+  },
+  {
+    "id": "tx-0317",
+    "date": "2026-12-10T13:38:00.000Z",
+    "reference": "FB-261210-HSZ7",
+    "amount": 14579.89,
+    "type": "retiro",
+    "fromAccountId": "acc-004",
+    "toAccountId": "ext-carla",
+    "description": "Impresión de catálogos",
+    "channel": "transferencia",
+    "counterparty": "Carla Jiménez (freelance)"
   },
   {
     "id": "tx-0212",
@@ -82,6 +142,18 @@
     "description": "Uber",
     "channel": "compra",
     "counterparty": "Uber"
+  },
+  {
+    "id": "tx-0316",
+    "date": "2026-12-07T17:51:00.000Z",
+    "reference": "FB-261207-HMV8",
+    "amount": 3059.19,
+    "type": "retiro",
+    "fromAccountId": "acc-004",
+    "toAccountId": "ext-officedepot",
+    "description": "Office Depot",
+    "channel": "compra",
+    "counterparty": "Office Depot"
   },
   {
     "id": "tx-0210",
@@ -180,6 +252,18 @@
     "counterparty": "Ana Rosario"
   },
   {
+    "id": "tx-0315",
+    "date": "2026-12-03T08:45:00.000Z",
+    "reference": "FB-261203-HGR9",
+    "amount": 1450,
+    "type": "retiro",
+    "fromAccountId": "acc-004",
+    "toAccountId": "ext-google",
+    "description": "Google Workspace",
+    "channel": "compra",
+    "counterparty": "Google Workspace"
+  },
+  {
     "id": "tx-0202",
     "date": "2026-12-02T13:03:00.000Z",
     "reference": "FB-261202-YAAE",
@@ -204,6 +288,42 @@
     "counterparty": "Jumbo"
   },
   {
+    "id": "tx-0312",
+    "date": "2026-12-01T14:17:00.000Z",
+    "reference": "FB-261201-GYFC",
+    "amount": 47408.84,
+    "type": "depósito",
+    "fromAccountId": "ext-clientes",
+    "toAccountId": "acc-004",
+    "description": "Factura Ferretería Ochoa",
+    "channel": "abono",
+    "counterparty": "Ferretería Ochoa"
+  },
+  {
+    "id": "tx-0314",
+    "date": "2026-12-01T11:18:00.000Z",
+    "reference": "FB-261201-HANA",
+    "amount": 1500,
+    "type": "depósito",
+    "fromAccountId": "ext-mesada",
+    "toAccountId": "acc-006",
+    "description": "Mesada",
+    "channel": "abono",
+    "counterparty": "Depósito familiar"
+  },
+  {
+    "id": "tx-0313",
+    "date": "2026-12-01T10:51:00.000Z",
+    "reference": "FB-261201-H4JB",
+    "amount": 45000,
+    "type": "retiro",
+    "fromAccountId": "acc-004",
+    "toAccountId": "ext-alquiler",
+    "description": "Alquiler oficina",
+    "channel": "debito_automatico",
+    "counterparty": "Inmobiliaria Naco"
+  },
+  {
     "id": "tx-0201",
     "date": "2026-12-01T09:29:00.000Z",
     "reference": "FB-261201-Y46F",
@@ -214,6 +334,18 @@
     "description": "Devolución Bravo",
     "channel": "devolucion",
     "counterparty": "Bravo"
+  },
+  {
+    "id": "tx-0311",
+    "date": "2026-11-30T19:36:00.000Z",
+    "reference": "FB-261130-GSBD",
+    "amount": 168000,
+    "type": "retiro",
+    "fromAccountId": "acc-004",
+    "toAccountId": "ext-nomina",
+    "description": "Nómina empleados",
+    "channel": "transferencia",
+    "counterparty": "Nómina Estudio CM"
   },
   {
     "id": "tx-0199",
@@ -264,6 +396,18 @@
     "counterparty": "Supermercado Nacional"
   },
   {
+    "id": "tx-0310",
+    "date": "2026-11-28T08:25:00.000Z",
+    "reference": "FB-261128-GM7E",
+    "amount": 20155.64,
+    "type": "depósito",
+    "fromAccountId": "ext-clientes",
+    "toAccountId": "acc-004",
+    "description": "Factura Clínica Abreu",
+    "channel": "abono",
+    "counterparty": "Clínica Abreu"
+  },
+  {
     "id": "tx-0194",
     "date": "2026-11-27T15:11:00.000Z",
     "reference": "FB-261127-WXEM",
@@ -286,6 +430,18 @@
     "description": "Uber",
     "channel": "compra",
     "counterparty": "Uber"
+  },
+  {
+    "id": "tx-0309",
+    "date": "2026-11-27T08:40:00.000Z",
+    "reference": "FB-261127-GG3F",
+    "amount": 1567.21,
+    "type": "depósito",
+    "fromAccountId": "ext-exterior",
+    "toAccountId": "acc-005",
+    "description": "Pago cliente Miami",
+    "channel": "abono",
+    "counterparty": "Brightline Studio LLC"
   },
   {
     "id": "tx-0193",
@@ -348,6 +504,18 @@
     "counterparty": "Shell Churchill"
   },
   {
+    "id": "tx-0308",
+    "date": "2026-11-24T14:58:00.000Z",
+    "reference": "FB-261124-G9ZG",
+    "amount": 3971.36,
+    "type": "retiro",
+    "fromAccountId": "acc-004",
+    "toAccountId": "ext-aws",
+    "description": "Amazon Web Services",
+    "channel": "compra",
+    "counterparty": "Amazon Web Services"
+  },
+  {
     "id": "tx-0188",
     "date": "2026-11-23T13:57:00.000Z",
     "reference": "FB-261123-VWQS",
@@ -358,6 +526,18 @@
     "description": "Spotify",
     "channel": "compra",
     "counterparty": "Spotify"
+  },
+  {
+    "id": "tx-0307",
+    "date": "2026-11-22T19:05:00.000Z",
+    "reference": "FB-261122-G3VH",
+    "amount": 87293.19,
+    "type": "depósito",
+    "fromAccountId": "ext-clientes",
+    "toAccountId": "acc-004",
+    "description": "Factura Ferretería Ochoa",
+    "channel": "abono",
+    "counterparty": "Ferretería Ochoa"
   },
   {
     "id": "tx-0187",
@@ -382,6 +562,18 @@
     "description": "Pedidos Ya",
     "channel": "compra",
     "counterparty": "Pedidos Ya"
+  },
+  {
+    "id": "tx-0306",
+    "date": "2026-11-21T09:48:00.000Z",
+    "reference": "FB-261121-FXRI",
+    "amount": 1450,
+    "type": "retiro",
+    "fromAccountId": "acc-004",
+    "toAccountId": "ext-google",
+    "description": "Google Workspace",
+    "channel": "compra",
+    "counterparty": "Google Workspace"
   },
   {
     "id": "tx-0186",
@@ -430,6 +622,18 @@
     "description": "Farmacia Carol",
     "channel": "compra",
     "counterparty": "Farmacia Carol"
+  },
+  {
+    "id": "tx-0305",
+    "date": "2026-11-20T10:16:00.000Z",
+    "reference": "FB-261120-FRNJ",
+    "amount": 1184.23,
+    "type": "retiro",
+    "fromAccountId": "acc-004",
+    "toAccountId": "ext-officedepot",
+    "description": "Office Depot",
+    "channel": "compra",
+    "counterparty": "Office Depot"
   },
   {
     "id": "tx-0181",
@@ -492,6 +696,18 @@
     "counterparty": "Bravo"
   },
   {
+    "id": "tx-0304",
+    "date": "2026-11-14T08:48:00.000Z",
+    "reference": "FB-261114-FLJK",
+    "amount": 1316.24,
+    "type": "depósito",
+    "fromAccountId": "ext-exterior",
+    "toAccountId": "acc-005",
+    "description": "Pago cliente Miami",
+    "channel": "abono",
+    "counterparty": "Brightline Studio LLC"
+  },
+  {
     "id": "tx-0175",
     "date": "2026-11-13T20:15:00.000Z",
     "reference": "FB-261113-TPB5",
@@ -502,6 +718,18 @@
     "description": "Jumbo",
     "channel": "compra",
     "counterparty": "Jumbo"
+  },
+  {
+    "id": "tx-0303",
+    "date": "2026-11-13T19:08:00.000Z",
+    "reference": "FB-261113-FFFL",
+    "amount": 1350.27,
+    "type": "depósito",
+    "fromAccountId": "ext-exterior",
+    "toAccountId": "acc-005",
+    "description": "Pago cliente Miami",
+    "channel": "abono",
+    "counterparty": "Brightline Studio LLC"
   },
   {
     "id": "tx-0176",
@@ -540,6 +768,30 @@
     "counterparty": "Zara Ágora"
   },
   {
+    "id": "tx-0302",
+    "date": "2026-11-10T19:10:00.000Z",
+    "reference": "FB-261110-F9BM",
+    "amount": 18734.88,
+    "type": "retiro",
+    "fromAccountId": "acc-004",
+    "toAccountId": "ext-imprenta",
+    "description": "Impresión de catálogos",
+    "channel": "transferencia",
+    "counterparty": "Imprenta Lux"
+  },
+  {
+    "id": "tx-0301",
+    "date": "2026-11-10T14:01:00.000Z",
+    "reference": "FB-261110-F37N",
+    "amount": 63098.6,
+    "type": "depósito",
+    "fromAccountId": "ext-clientes",
+    "toAccountId": "acc-004",
+    "description": "Factura Café Monteverde",
+    "channel": "abono",
+    "counterparty": "Café Monteverde"
+  },
+  {
     "id": "tx-0172",
     "date": "2026-11-08T12:32:00.000Z",
     "reference": "FB-261108-T6Z8",
@@ -576,6 +828,18 @@
     "counterparty": "Bravo"
   },
   {
+    "id": "tx-0300",
+    "date": "2026-11-06T12:57:00.000Z",
+    "reference": "FB-261106-EX3O",
+    "amount": 3900,
+    "type": "retiro",
+    "fromAccountId": "acc-004",
+    "toAccountId": "ext-adobe",
+    "description": "Adobe Creative Cloud",
+    "channel": "compra",
+    "counterparty": "Adobe Creative Cloud"
+  },
+  {
     "id": "tx-0169",
     "date": "2026-11-06T11:28:00.000Z",
     "reference": "FB-261106-SONB",
@@ -598,6 +862,18 @@
     "description": "Netflix",
     "channel": "debito_automatico",
     "counterparty": "Netflix"
+  },
+  {
+    "id": "tx-0299",
+    "date": "2026-11-05T11:18:00.000Z",
+    "reference": "FB-261105-EQZP",
+    "amount": 31357.85,
+    "type": "depósito",
+    "fromAccountId": "ext-clientes",
+    "toAccountId": "acc-004",
+    "description": "Factura Hotel Caribe Azul",
+    "channel": "abono",
+    "counterparty": "Hotel Caribe Azul"
   },
   {
     "id": "tx-0167",
@@ -624,6 +900,18 @@
     "counterparty": "Zara Ágora"
   },
   {
+    "id": "tx-0298",
+    "date": "2026-11-02T11:30:00.000Z",
+    "reference": "FB-261102-EKVQ",
+    "amount": 500,
+    "type": "retiro",
+    "fromAccountId": "acc-006",
+    "toAccountId": "ext-atm",
+    "description": "Retiro cajero",
+    "channel": "retiro_cajero",
+    "counterparty": "Cajero FinBank"
+  },
+  {
     "id": "tx-0165",
     "date": "2026-11-02T07:14:00.000Z",
     "reference": "FB-261102-S07F",
@@ -636,6 +924,30 @@
     "counterparty": "Jumbo"
   },
   {
+    "id": "tx-0295",
+    "date": "2026-11-01T19:18:00.000Z",
+    "reference": "FB-261101-E2JT",
+    "amount": 45000,
+    "type": "retiro",
+    "fromAccountId": "acc-004",
+    "toAccountId": "ext-alquiler",
+    "description": "Alquiler oficina",
+    "channel": "debito_automatico",
+    "counterparty": "Inmobiliaria Naco"
+  },
+  {
+    "id": "tx-0297",
+    "date": "2026-11-01T16:57:00.000Z",
+    "reference": "FB-261101-EERR",
+    "amount": 1500,
+    "type": "depósito",
+    "fromAccountId": "ext-mesada",
+    "toAccountId": "acc-006",
+    "description": "Mesada",
+    "channel": "abono",
+    "counterparty": "Depósito familiar"
+  },
+  {
     "id": "tx-0163",
     "date": "2026-11-01T16:28:00.000Z",
     "reference": "FB-261101-RNZH",
@@ -646,6 +958,18 @@
     "description": "Zara Ágora",
     "channel": "compra",
     "counterparty": "Zara Ágora"
+  },
+  {
+    "id": "tx-0296",
+    "date": "2026-11-01T14:44:00.000Z",
+    "reference": "FB-261101-E8NS",
+    "amount": 3900,
+    "type": "retiro",
+    "fromAccountId": "acc-004",
+    "toAccountId": "ext-adobe",
+    "description": "Adobe Creative Cloud",
+    "channel": "compra",
+    "counterparty": "Adobe Creative Cloud"
   },
   {
     "id": "tx-0164",
@@ -672,6 +996,30 @@
     "counterparty": "Grupo Ramos"
   },
   {
+    "id": "tx-0294",
+    "date": "2026-10-31T13:58:00.000Z",
+    "reference": "FB-261031-DWFU",
+    "amount": 168000,
+    "type": "retiro",
+    "fromAccountId": "acc-004",
+    "toAccountId": "ext-nomina",
+    "description": "Nómina empleados",
+    "channel": "transferencia",
+    "counterparty": "Nómina Estudio CM"
+  },
+  {
+    "id": "tx-0292",
+    "date": "2026-10-29T18:36:00.000Z",
+    "reference": "FB-261029-DK7W",
+    "amount": 77485.76,
+    "type": "depósito",
+    "fromAccountId": "ext-clientes",
+    "toAccountId": "acc-004",
+    "description": "Factura Colegio Babeque",
+    "channel": "abono",
+    "counterparty": "Colegio Babeque"
+  },
+  {
     "id": "tx-0161",
     "date": "2026-10-29T16:12:00.000Z",
     "reference": "FB-261029-RBRJ",
@@ -684,6 +1032,18 @@
     "counterparty": "Netflix"
   },
   {
+    "id": "tx-0293",
+    "date": "2026-10-29T13:19:00.000Z",
+    "reference": "FB-261029-DQBV",
+    "amount": 3897.95,
+    "type": "retiro",
+    "fromAccountId": "acc-004",
+    "toAccountId": "ext-aws",
+    "description": "Amazon Web Services",
+    "channel": "compra",
+    "counterparty": "Amazon Web Services"
+  },
+  {
     "id": "tx-0160",
     "date": "2026-10-27T12:47:00.000Z",
     "reference": "FB-261027-R5NK",
@@ -694,6 +1054,42 @@
     "description": "Supermercado Nacional",
     "channel": "compra",
     "counterparty": "Supermercado Nacional"
+  },
+  {
+    "id": "tx-0289",
+    "date": "2026-10-26T20:19:00.000Z",
+    "reference": "FB-261026-D1VZ",
+    "amount": 92766.54,
+    "type": "depósito",
+    "fromAccountId": "ext-clientes",
+    "toAccountId": "acc-004",
+    "description": "Factura Colegio Babeque",
+    "channel": "abono",
+    "counterparty": "Colegio Babeque"
+  },
+  {
+    "id": "tx-0291",
+    "date": "2026-10-26T12:40:00.000Z",
+    "reference": "FB-261026-DE3X",
+    "amount": 300,
+    "type": "retiro",
+    "fromAccountId": "acc-006",
+    "toAccountId": "ext-atm",
+    "description": "Retiro cajero",
+    "channel": "retiro_cajero",
+    "counterparty": "Cajero FinBank"
+  },
+  {
+    "id": "tx-0290",
+    "date": "2026-10-26T10:32:00.000Z",
+    "reference": "FB-261026-D7ZY",
+    "amount": 2093.46,
+    "type": "retiro",
+    "fromAccountId": "acc-004",
+    "toAccountId": "ext-officedepot",
+    "description": "Office Depot",
+    "channel": "compra",
+    "counterparty": "Office Depot"
   },
   {
     "id": "tx-0159",
@@ -732,6 +1128,18 @@
     "counterparty": "Uber"
   },
   {
+    "id": "tx-0288",
+    "date": "2026-10-23T11:09:00.000Z",
+    "reference": "FB-261023-CVS0",
+    "amount": 5388.36,
+    "type": "retiro",
+    "fromAccountId": "acc-004",
+    "toAccountId": "ext-aws",
+    "description": "Amazon Web Services",
+    "channel": "compra",
+    "counterparty": "Amazon Web Services"
+  },
+  {
     "id": "tx-0156",
     "date": "2026-10-22T12:40:00.000Z",
     "reference": "FB-261022-QH7O",
@@ -754,6 +1162,18 @@
     "description": "Shell Churchill",
     "channel": "compra",
     "counterparty": "Shell Churchill"
+  },
+  {
+    "id": "tx-0287",
+    "date": "2026-10-21T10:10:00.000Z",
+    "reference": "FB-261021-CPO1",
+    "amount": 3636.03,
+    "type": "retiro",
+    "fromAccountId": "acc-004",
+    "toAccountId": "ext-aws",
+    "description": "Amazon Web Services",
+    "channel": "compra",
+    "counterparty": "Amazon Web Services"
   },
   {
     "id": "tx-0154",
@@ -780,6 +1200,18 @@
     "counterparty": "Tarjeta •••• 4821"
   },
   {
+    "id": "tx-0286",
+    "date": "2026-10-19T16:21:00.000Z",
+    "reference": "FB-261019-CJK2",
+    "amount": 2000,
+    "type": "depósito",
+    "fromAccountId": "ext-regalo",
+    "toAccountId": "acc-006",
+    "description": "Alcancía",
+    "channel": "abono",
+    "counterparty": "Depósito en ventanilla"
+  },
+  {
     "id": "tx-0152",
     "date": "2026-10-18T13:15:00.000Z",
     "reference": "FB-261018-PSRS",
@@ -802,6 +1234,18 @@
     "description": "Retiro cajero Av. Lincoln",
     "channel": "retiro_cajero",
     "counterparty": "Cajero FinBank"
+  },
+  {
+    "id": "tx-0285",
+    "date": "2026-10-17T14:17:00.000Z",
+    "reference": "FB-261017-CDG3",
+    "amount": 1450,
+    "type": "retiro",
+    "fromAccountId": "acc-004",
+    "toAccountId": "ext-google",
+    "description": "Google Workspace",
+    "channel": "compra",
+    "counterparty": "Google Workspace"
   },
   {
     "id": "tx-0150",
@@ -838,6 +1282,18 @@
     "description": "Nómina Grupo Ramos",
     "channel": "abono",
     "counterparty": "Grupo Ramos"
+  },
+  {
+    "id": "tx-0284",
+    "date": "2026-10-15T17:50:00.000Z",
+    "reference": "FB-261015-C7C4",
+    "amount": 1709.07,
+    "type": "retiro",
+    "fromAccountId": "acc-004",
+    "toAccountId": "ext-officedepot",
+    "description": "Office Depot",
+    "channel": "compra",
+    "counterparty": "Office Depot"
   },
   {
     "id": "tx-0148",
@@ -888,6 +1344,18 @@
     "counterparty": "Shell Churchill"
   },
   {
+    "id": "tx-0283",
+    "date": "2026-10-14T14:26:00.000Z",
+    "reference": "FB-261014-C185",
+    "amount": 5241.51,
+    "type": "retiro",
+    "fromAccountId": "acc-004",
+    "toAccountId": "ext-aws",
+    "description": "Amazon Web Services",
+    "channel": "compra",
+    "counterparty": "Amazon Web Services"
+  },
+  {
     "id": "tx-0143",
     "date": "2026-10-13T17:41:00.000Z",
     "reference": "FB-261013-O9S1",
@@ -900,6 +1368,18 @@
     "counterparty": "Amazon"
   },
   {
+    "id": "tx-0282",
+    "date": "2026-10-13T07:07:00.000Z",
+    "reference": "FB-261013-BV46",
+    "amount": 300,
+    "type": "retiro",
+    "fromAccountId": "acc-006",
+    "toAccountId": "ext-atm",
+    "description": "Retiro cajero",
+    "channel": "retiro_cajero",
+    "counterparty": "Cajero FinBank"
+  },
+  {
     "id": "tx-0142",
     "date": "2026-10-11T12:06:00.000Z",
     "reference": "FB-261011-O3O2",
@@ -910,6 +1390,42 @@
     "description": "Zara Ágora",
     "channel": "compra",
     "counterparty": "Zara Ágora"
+  },
+  {
+    "id": "tx-0281",
+    "date": "2026-10-11T09:37:00.000Z",
+    "reference": "FB-261011-BP07",
+    "amount": 300,
+    "type": "retiro",
+    "fromAccountId": "acc-006",
+    "toAccountId": "ext-atm",
+    "description": "Retiro cajero",
+    "channel": "retiro_cajero",
+    "counterparty": "Cajero FinBank"
+  },
+  {
+    "id": "tx-0280",
+    "date": "2026-10-10T15:50:00.000Z",
+    "reference": "FB-261010-BIW8",
+    "amount": 18267.98,
+    "type": "retiro",
+    "fromAccountId": "acc-004",
+    "toAccountId": "ext-carla",
+    "description": "Pago proveedor",
+    "channel": "transferencia",
+    "counterparty": "Carla Jiménez (freelance)"
+  },
+  {
+    "id": "tx-0279",
+    "date": "2026-10-09T12:16:00.000Z",
+    "reference": "FB-261009-BCS9",
+    "amount": 800,
+    "type": "retiro",
+    "fromAccountId": "acc-006",
+    "toAccountId": "ext-atm",
+    "description": "Retiro cajero",
+    "channel": "retiro_cajero",
+    "counterparty": "Cajero FinBank"
   },
   {
     "id": "tx-0141",
@@ -996,6 +1512,18 @@
     "counterparty": "Zara Ágora"
   },
   {
+    "id": "tx-0278",
+    "date": "2026-10-02T09:28:00.000Z",
+    "reference": "FB-261002-B6OA",
+    "amount": 2000,
+    "type": "depósito",
+    "fromAccountId": "ext-regalo",
+    "toAccountId": "acc-006",
+    "description": "Regalo de cumpleaños",
+    "channel": "abono",
+    "counterparty": "Depósito en ventanilla"
+  },
+  {
     "id": "tx-0134",
     "date": "2026-10-01T19:17:00.000Z",
     "reference": "FB-261001-MQSA",
@@ -1006,6 +1534,30 @@
     "description": "Farmacia Carol",
     "channel": "compra",
     "counterparty": "Farmacia Carol"
+  },
+  {
+    "id": "tx-0277",
+    "date": "2026-10-01T10:19:00.000Z",
+    "reference": "FB-261001-B0KB",
+    "amount": 1500,
+    "type": "depósito",
+    "fromAccountId": "ext-mesada",
+    "toAccountId": "acc-006",
+    "description": "Mesada",
+    "channel": "abono",
+    "counterparty": "Depósito familiar"
+  },
+  {
+    "id": "tx-0276",
+    "date": "2026-10-01T08:32:00.000Z",
+    "reference": "FB-261001-AUGC",
+    "amount": 45000,
+    "type": "retiro",
+    "fromAccountId": "acc-004",
+    "toAccountId": "ext-alquiler",
+    "description": "Alquiler oficina",
+    "channel": "debito_automatico",
+    "counterparty": "Inmobiliaria Naco"
   },
   {
     "id": "tx-0133",
@@ -1020,6 +1572,18 @@
     "counterparty": "Pedidos Ya"
   },
   {
+    "id": "tx-0274",
+    "date": "2026-09-30T19:51:00.000Z",
+    "reference": "FB-260930-AI8E",
+    "amount": 168000,
+    "type": "retiro",
+    "fromAccountId": "acc-004",
+    "toAccountId": "ext-nomina",
+    "description": "Nómina empleados",
+    "channel": "transferencia",
+    "counterparty": "Nómina Estudio CM"
+  },
+  {
     "id": "tx-0132",
     "date": "2026-09-30T19:26:00.000Z",
     "reference": "FB-260930-MEKC",
@@ -1030,6 +1594,18 @@
     "description": "Nómina Grupo Ramos",
     "channel": "abono",
     "counterparty": "Grupo Ramos"
+  },
+  {
+    "id": "tx-0275",
+    "date": "2026-09-30T15:50:00.000Z",
+    "reference": "FB-260930-AOCD",
+    "amount": 800,
+    "type": "retiro",
+    "fromAccountId": "acc-006",
+    "toAccountId": "ext-atm",
+    "description": "Retiro cajero",
+    "channel": "retiro_cajero",
+    "counterparty": "Cajero FinBank"
   },
   {
     "id": "tx-0130",
@@ -1056,6 +1632,18 @@
     "counterparty": "Pedidos Ya"
   },
   {
+    "id": "tx-0273",
+    "date": "2026-09-29T08:37:00.000Z",
+    "reference": "FB-260929-AC4F",
+    "amount": 3999.62,
+    "type": "retiro",
+    "fromAccountId": "acc-004",
+    "toAccountId": "ext-officedepot",
+    "description": "Office Depot",
+    "channel": "compra",
+    "counterparty": "Office Depot"
+  },
+  {
     "id": "tx-0129",
     "date": "2026-09-27T11:17:00.000Z",
     "reference": "FB-260927-LW8F",
@@ -1066,6 +1654,18 @@
     "description": "Netflix",
     "channel": "compra",
     "counterparty": "Netflix"
+  },
+  {
+    "id": "tx-0272",
+    "date": "2026-09-26T18:54:00.000Z",
+    "reference": "FB-260926-A60G",
+    "amount": 5334.34,
+    "type": "retiro",
+    "fromAccountId": "acc-004",
+    "toAccountId": "ext-aws",
+    "description": "Amazon Web Services",
+    "channel": "compra",
+    "counterparty": "Amazon Web Services"
   },
   {
     "id": "tx-0127",
@@ -1164,6 +1764,18 @@
     "counterparty": "Bravo"
   },
   {
+    "id": "tx-0271",
+    "date": "2026-09-22T18:46:00.000Z",
+    "reference": "FB-260922-9ZWH",
+    "amount": 3900,
+    "type": "retiro",
+    "fromAccountId": "acc-004",
+    "toAccountId": "ext-adobe",
+    "description": "Adobe Creative Cloud",
+    "channel": "compra",
+    "counterparty": "Adobe Creative Cloud"
+  },
+  {
     "id": "tx-0120",
     "date": "2026-09-22T13:22:00.000Z",
     "reference": "FB-260922-KD8O",
@@ -1186,6 +1798,18 @@
     "description": "Bravo",
     "channel": "compra",
     "counterparty": "Bravo"
+  },
+  {
+    "id": "tx-0270",
+    "date": "2026-09-21T11:37:00.000Z",
+    "reference": "FB-260921-9TSI",
+    "amount": 500,
+    "type": "depósito",
+    "fromAccountId": "ext-regalo",
+    "toAccountId": "acc-006",
+    "description": "Alcancía",
+    "channel": "abono",
+    "counterparty": "Depósito en ventanilla"
   },
   {
     "id": "tx-0117",
@@ -1260,6 +1884,18 @@
     "counterparty": "Spotify"
   },
   {
+    "id": "tx-0269",
+    "date": "2026-09-18T16:15:00.000Z",
+    "reference": "FB-260918-9NOJ",
+    "amount": 1000,
+    "type": "depósito",
+    "fromAccountId": "ext-regalo",
+    "toAccountId": "acc-006",
+    "description": "Regalo de cumpleaños",
+    "channel": "abono",
+    "counterparty": "Depósito en ventanilla"
+  },
+  {
     "id": "tx-0112",
     "date": "2026-09-18T10:01:00.000Z",
     "reference": "FB-260918-J0CW",
@@ -1272,6 +1908,18 @@
     "counterparty": "Zara Ágora"
   },
   {
+    "id": "tx-0268",
+    "date": "2026-09-17T10:50:00.000Z",
+    "reference": "FB-260917-9HKK",
+    "amount": 200,
+    "type": "retiro",
+    "fromAccountId": "acc-006",
+    "toAccountId": "ext-atm",
+    "description": "Retiro cajero",
+    "channel": "retiro_cajero",
+    "counterparty": "Cajero FinBank"
+  },
+  {
     "id": "tx-0111",
     "date": "2026-09-16T19:48:00.000Z",
     "reference": "FB-260916-IU8X",
@@ -1282,6 +1930,18 @@
     "description": "Spotify",
     "channel": "compra",
     "counterparty": "Spotify"
+  },
+  {
+    "id": "tx-0267",
+    "date": "2026-09-16T14:46:00.000Z",
+    "reference": "FB-260916-9BGL",
+    "amount": 300,
+    "type": "retiro",
+    "fromAccountId": "acc-006",
+    "toAccountId": "ext-atm",
+    "description": "Retiro cajero",
+    "channel": "retiro_cajero",
+    "counterparty": "Cajero FinBank"
   },
   {
     "id": "tx-0110",
@@ -1330,6 +1990,18 @@
     "description": "Uber",
     "channel": "compra",
     "counterparty": "Uber"
+  },
+  {
+    "id": "tx-0266",
+    "date": "2026-09-13T11:47:00.000Z",
+    "reference": "FB-260913-95CM",
+    "amount": 1450,
+    "type": "retiro",
+    "fromAccountId": "acc-004",
+    "toAccountId": "ext-google",
+    "description": "Google Workspace",
+    "channel": "compra",
+    "counterparty": "Google Workspace"
   },
   {
     "id": "tx-0105",
@@ -1392,6 +2064,18 @@
     "counterparty": "Netflix"
   },
   {
+    "id": "tx-0265",
+    "date": "2026-09-10T18:50:00.000Z",
+    "reference": "FB-260910-8Z8N",
+    "amount": 6335.74,
+    "type": "retiro",
+    "fromAccountId": "acc-004",
+    "toAccountId": "ext-carla",
+    "description": "Servicios de diseño",
+    "channel": "transferencia",
+    "counterparty": "Carla Jiménez (freelance)"
+  },
+  {
     "id": "tx-0100",
     "date": "2026-09-09T17:50:00.000Z",
     "reference": "FB-260909-GZ18",
@@ -1416,6 +2100,30 @@
     "counterparty": "Uber"
   },
   {
+    "id": "tx-0263",
+    "date": "2026-09-09T12:04:00.000Z",
+    "reference": "FB-260909-8N0P",
+    "amount": 70879.77,
+    "type": "depósito",
+    "fromAccountId": "ext-clientes",
+    "toAccountId": "acc-004",
+    "description": "Factura Café Monteverde",
+    "channel": "abono",
+    "counterparty": "Café Monteverde"
+  },
+  {
+    "id": "tx-0264",
+    "date": "2026-09-09T09:44:00.000Z",
+    "reference": "FB-260909-8T4O",
+    "amount": 3900,
+    "type": "retiro",
+    "fromAccountId": "acc-004",
+    "toAccountId": "ext-adobe",
+    "description": "Adobe Creative Cloud",
+    "channel": "compra",
+    "counterparty": "Adobe Creative Cloud"
+  },
+  {
     "id": "tx-0099",
     "date": "2026-09-08T10:20:00.000Z",
     "reference": "FB-260908-GSX9",
@@ -1426,6 +2134,30 @@
     "description": "Farmacia Carol",
     "channel": "compra",
     "counterparty": "Farmacia Carol"
+  },
+  {
+    "id": "tx-0262",
+    "date": "2026-09-08T09:16:00.000Z",
+    "reference": "FB-260908-8GWQ",
+    "amount": 3119.71,
+    "type": "retiro",
+    "fromAccountId": "acc-004",
+    "toAccountId": "ext-officedepot",
+    "description": "Office Depot",
+    "channel": "compra",
+    "counterparty": "Office Depot"
+  },
+  {
+    "id": "tx-0261",
+    "date": "2026-09-07T18:31:00.000Z",
+    "reference": "FB-260907-8ASR",
+    "amount": 3903.77,
+    "type": "retiro",
+    "fromAccountId": "acc-004",
+    "toAccountId": "ext-officedepot",
+    "description": "Office Depot",
+    "channel": "compra",
+    "counterparty": "Office Depot"
   },
   {
     "id": "tx-0098",
@@ -1476,6 +2208,54 @@
     "counterparty": "Netflix"
   },
   {
+    "id": "tx-0260",
+    "date": "2026-09-03T10:29:00.000Z",
+    "reference": "FB-260903-84OS",
+    "amount": 77904.88,
+    "type": "depósito",
+    "fromAccountId": "ext-clientes",
+    "toAccountId": "acc-004",
+    "description": "Factura Colegio Babeque",
+    "channel": "abono",
+    "counterparty": "Colegio Babeque"
+  },
+  {
+    "id": "tx-0258",
+    "date": "2026-09-01T18:51:00.000Z",
+    "reference": "FB-260901-7SGU",
+    "amount": 45000,
+    "type": "retiro",
+    "fromAccountId": "acc-004",
+    "toAccountId": "ext-alquiler",
+    "description": "Alquiler oficina",
+    "channel": "debito_automatico",
+    "counterparty": "Inmobiliaria Naco"
+  },
+  {
+    "id": "tx-0257",
+    "date": "2026-09-01T10:44:00.000Z",
+    "reference": "FB-260901-7MCV",
+    "amount": 35926.26,
+    "type": "depósito",
+    "fromAccountId": "ext-clientes",
+    "toAccountId": "acc-004",
+    "description": "Factura Colegio Babeque",
+    "channel": "abono",
+    "counterparty": "Colegio Babeque"
+  },
+  {
+    "id": "tx-0259",
+    "date": "2026-09-01T09:38:00.000Z",
+    "reference": "FB-260901-7YKT",
+    "amount": 1500,
+    "type": "depósito",
+    "fromAccountId": "ext-mesada",
+    "toAccountId": "acc-006",
+    "description": "Mesada",
+    "channel": "abono",
+    "counterparty": "Depósito familiar"
+  },
+  {
     "id": "tx-0094",
     "date": "2026-08-31T13:03:00.000Z",
     "reference": "FB-260831-FYDE",
@@ -1486,6 +2266,18 @@
     "description": "Devolución Café Santo Domingo",
     "channel": "devolucion",
     "counterparty": "Café Santo Domingo"
+  },
+  {
+    "id": "tx-0256",
+    "date": "2026-08-31T12:24:00.000Z",
+    "reference": "FB-260831-7G8W",
+    "amount": 168000,
+    "type": "retiro",
+    "fromAccountId": "acc-004",
+    "toAccountId": "ext-nomina",
+    "description": "Nómina empleados",
+    "channel": "transferencia",
+    "counterparty": "Nómina Estudio CM"
   },
   {
     "id": "tx-0093",
@@ -1500,6 +2292,18 @@
     "counterparty": "Grupo Ramos"
   },
   {
+    "id": "tx-0255",
+    "date": "2026-08-30T14:43:00.000Z",
+    "reference": "FB-260830-7A4X",
+    "amount": 5087.64,
+    "type": "retiro",
+    "fromAccountId": "acc-004",
+    "toAccountId": "ext-aws",
+    "description": "Amazon Web Services",
+    "channel": "compra",
+    "counterparty": "Amazon Web Services"
+  },
+  {
     "id": "tx-0092",
     "date": "2026-08-29T10:33:00.000Z",
     "reference": "FB-260829-FM5G",
@@ -1510,6 +2314,18 @@
     "description": "Netflix",
     "channel": "compra",
     "counterparty": "Netflix"
+  },
+  {
+    "id": "tx-0254",
+    "date": "2026-08-28T12:56:00.000Z",
+    "reference": "FB-260828-740Y",
+    "amount": 1000,
+    "type": "depósito",
+    "fromAccountId": "ext-regalo",
+    "toAccountId": "acc-006",
+    "description": "Regalo abuela",
+    "channel": "abono",
+    "counterparty": "Depósito en ventanilla"
   },
   {
     "id": "tx-0090",
@@ -1596,6 +2412,30 @@
     "counterparty": "Farmacia Carol"
   },
   {
+    "id": "tx-0252",
+    "date": "2026-08-24T15:03:00.000Z",
+    "reference": "FB-260824-6RT0",
+    "amount": 53413.18,
+    "type": "depósito",
+    "fromAccountId": "ext-clientes",
+    "toAccountId": "acc-004",
+    "description": "Factura Hotel Caribe Azul",
+    "channel": "abono",
+    "counterparty": "Hotel Caribe Azul"
+  },
+  {
+    "id": "tx-0253",
+    "date": "2026-08-24T13:45:00.000Z",
+    "reference": "FB-260824-6XWZ",
+    "amount": 200,
+    "type": "retiro",
+    "fromAccountId": "acc-006",
+    "toAccountId": "ext-atm",
+    "description": "Retiro cajero",
+    "channel": "retiro_cajero",
+    "counterparty": "Cajero FinBank"
+  },
+  {
     "id": "tx-0084",
     "date": "2026-08-23T17:10:00.000Z",
     "reference": "FB-260823-E99O",
@@ -1630,6 +2470,18 @@
     "description": "Zara Ágora",
     "channel": "compra",
     "counterparty": "Zara Ágora"
+  },
+  {
+    "id": "tx-0251",
+    "date": "2026-08-21T17:09:00.000Z",
+    "reference": "FB-260821-6LP1",
+    "amount": 19469.24,
+    "type": "depósito",
+    "fromAccountId": "ext-clientes",
+    "toAccountId": "acc-004",
+    "description": "Factura Hotel Caribe Azul",
+    "channel": "abono",
+    "counterparty": "Hotel Caribe Azul"
   },
   {
     "id": "tx-0081",
@@ -1678,6 +2530,18 @@
     "description": "Pedidos Ya",
     "channel": "compra",
     "counterparty": "Pedidos Ya"
+  },
+  {
+    "id": "tx-0250",
+    "date": "2026-08-20T08:18:00.000Z",
+    "reference": "FB-260820-6FL2",
+    "amount": 1232.13,
+    "type": "depósito",
+    "fromAccountId": "ext-exterior",
+    "toAccountId": "acc-005",
+    "description": "Pago cliente Miami",
+    "channel": "abono",
+    "counterparty": "Brightline Studio LLC"
   },
   {
     "id": "tx-0076",
@@ -1740,6 +2604,18 @@
     "counterparty": "Cajero FinBank"
   },
   {
+    "id": "tx-0249",
+    "date": "2026-08-17T14:31:00.000Z",
+    "reference": "FB-260817-69H3",
+    "amount": 3900,
+    "type": "retiro",
+    "fromAccountId": "acc-004",
+    "toAccountId": "ext-adobe",
+    "description": "Adobe Creative Cloud",
+    "channel": "compra",
+    "counterparty": "Adobe Creative Cloud"
+  },
+  {
     "id": "tx-0072",
     "date": "2026-08-16T19:37:00.000Z",
     "reference": "FB-260816-C7Y0",
@@ -1762,6 +2638,18 @@
     "description": "Nómina Grupo Ramos",
     "channel": "abono",
     "counterparty": "Grupo Ramos"
+  },
+  {
+    "id": "tx-0248",
+    "date": "2026-08-14T14:40:00.000Z",
+    "reference": "FB-260814-63D4",
+    "amount": 300,
+    "type": "retiro",
+    "fromAccountId": "acc-006",
+    "toAccountId": "ext-atm",
+    "description": "Retiro cajero",
+    "channel": "retiro_cajero",
+    "counterparty": "Cajero FinBank"
   },
   {
     "id": "tx-0070",
@@ -1788,6 +2676,18 @@
     "counterparty": "Spotify"
   },
   {
+    "id": "tx-0247",
+    "date": "2026-08-11T12:19:00.000Z",
+    "reference": "FB-260811-5X95",
+    "amount": 2015.79,
+    "type": "depósito",
+    "fromAccountId": "ext-exterior",
+    "toAccountId": "acc-005",
+    "description": "Pago cliente Miami",
+    "channel": "abono",
+    "counterparty": "Brightline Studio LLC"
+  },
+  {
     "id": "tx-0068",
     "date": "2026-08-10T10:12:00.000Z",
     "reference": "FB-260810-BJI4",
@@ -1800,6 +2700,18 @@
     "counterparty": "Spotify"
   },
   {
+    "id": "tx-0246",
+    "date": "2026-08-10T07:13:00.000Z",
+    "reference": "FB-260810-5R56",
+    "amount": 8545.52,
+    "type": "retiro",
+    "fromAccountId": "acc-004",
+    "toAccountId": "ext-carla",
+    "description": "Impresión de catálogos",
+    "channel": "transferencia",
+    "counterparty": "Carla Jiménez (freelance)"
+  },
+  {
     "id": "tx-0067",
     "date": "2026-08-08T19:07:00.000Z",
     "reference": "FB-260808-BDE5",
@@ -1810,6 +2722,18 @@
     "description": "Uber",
     "channel": "compra",
     "counterparty": "Uber"
+  },
+  {
+    "id": "tx-0245",
+    "date": "2026-08-08T18:21:00.000Z",
+    "reference": "FB-260808-5L17",
+    "amount": 3926.28,
+    "type": "retiro",
+    "fromAccountId": "acc-004",
+    "toAccountId": "ext-aws",
+    "description": "Amazon Web Services",
+    "channel": "compra",
+    "counterparty": "Amazon Web Services"
   },
   {
     "id": "tx-0066",
@@ -1848,6 +2772,18 @@
     "counterparty": "Cajero FinBank"
   },
   {
+    "id": "tx-0244",
+    "date": "2026-08-06T19:44:00.000Z",
+    "reference": "FB-260806-5EX8",
+    "amount": 1584.77,
+    "type": "depósito",
+    "fromAccountId": "ext-exterior",
+    "toAccountId": "acc-005",
+    "description": "Pago cliente Miami",
+    "channel": "abono",
+    "counterparty": "Brightline Studio LLC"
+  },
+  {
     "id": "tx-0062",
     "date": "2026-08-05T14:03:00.000Z",
     "reference": "FB-260805-AIUA",
@@ -1884,6 +2820,30 @@
     "counterparty": "Uber"
   },
   {
+    "id": "tx-0243",
+    "date": "2026-08-05T11:48:00.000Z",
+    "reference": "FB-260805-58T9",
+    "amount": 1450,
+    "type": "retiro",
+    "fromAccountId": "acc-004",
+    "toAccountId": "ext-google",
+    "description": "Google Workspace",
+    "channel": "compra",
+    "counterparty": "Google Workspace"
+  },
+  {
+    "id": "tx-0242",
+    "date": "2026-08-04T15:33:00.000Z",
+    "reference": "FB-260804-52PA",
+    "amount": 3900,
+    "type": "retiro",
+    "fromAccountId": "acc-004",
+    "toAccountId": "ext-adobe",
+    "description": "Adobe Creative Cloud",
+    "channel": "compra",
+    "counterparty": "Adobe Creative Cloud"
+  },
+  {
     "id": "tx-0060",
     "date": "2026-08-02T17:56:00.000Z",
     "reference": "FB-260802-A6MC",
@@ -1894,6 +2854,30 @@
     "description": "Spotify",
     "channel": "compra",
     "counterparty": "Spotify"
+  },
+  {
+    "id": "tx-0241",
+    "date": "2026-08-01T16:11:00.000Z",
+    "reference": "FB-260801-4WLB",
+    "amount": 1500,
+    "type": "depósito",
+    "fromAccountId": "ext-mesada",
+    "toAccountId": "acc-006",
+    "description": "Mesada",
+    "channel": "abono",
+    "counterparty": "Depósito familiar"
+  },
+  {
+    "id": "tx-0240",
+    "date": "2026-08-01T15:37:00.000Z",
+    "reference": "FB-260801-4QHC",
+    "amount": 45000,
+    "type": "retiro",
+    "fromAccountId": "acc-004",
+    "toAccountId": "ext-alquiler",
+    "description": "Alquiler oficina",
+    "channel": "debito_automatico",
+    "counterparty": "Inmobiliaria Naco"
   },
   {
     "id": "tx-0059",
@@ -1920,6 +2904,18 @@
     "counterparty": "Grupo Ramos"
   },
   {
+    "id": "tx-0239",
+    "date": "2026-07-31T11:57:00.000Z",
+    "reference": "FB-260731-4KDD",
+    "amount": 168000,
+    "type": "retiro",
+    "fromAccountId": "acc-004",
+    "toAccountId": "ext-nomina",
+    "description": "Nómina empleados",
+    "channel": "transferencia",
+    "counterparty": "Nómina Estudio CM"
+  },
+  {
     "id": "tx-0057",
     "date": "2026-07-30T13:58:00.000Z",
     "reference": "FB-260730-9OAF",
@@ -1930,6 +2926,18 @@
     "description": "Pedidos Ya",
     "channel": "compra",
     "counterparty": "Pedidos Ya"
+  },
+  {
+    "id": "tx-0238",
+    "date": "2026-07-30T12:57:00.000Z",
+    "reference": "FB-260730-4E9E",
+    "amount": 80128.13,
+    "type": "depósito",
+    "fromAccountId": "ext-clientes",
+    "toAccountId": "acc-004",
+    "description": "Factura Clínica Abreu",
+    "channel": "abono",
+    "counterparty": "Clínica Abreu"
   },
   {
     "id": "tx-0056",
@@ -2028,6 +3036,30 @@
     "counterparty": "Bravo"
   },
   {
+    "id": "tx-0236",
+    "date": "2026-07-22T14:42:00.000Z",
+    "reference": "FB-260722-421G",
+    "amount": 884.62,
+    "type": "retiro",
+    "fromAccountId": "acc-004",
+    "toAccountId": "ext-officedepot",
+    "description": "Office Depot",
+    "channel": "compra",
+    "counterparty": "Office Depot"
+  },
+  {
+    "id": "tx-0237",
+    "date": "2026-07-22T13:10:00.000Z",
+    "reference": "FB-260722-485F",
+    "amount": 300,
+    "type": "retiro",
+    "fromAccountId": "acc-006",
+    "toAccountId": "ext-atm",
+    "description": "Retiro cajero",
+    "channel": "retiro_cajero",
+    "counterparty": "Cajero FinBank"
+  },
+  {
     "id": "tx-0046",
     "date": "2026-07-22T12:50:00.000Z",
     "reference": "FB-260722-7T2Q",
@@ -2062,6 +3094,18 @@
     "description": "Almuerzo",
     "channel": "transferencia",
     "counterparty": "Ana Rosario"
+  },
+  {
+    "id": "tx-0235",
+    "date": "2026-07-22T07:51:00.000Z",
+    "reference": "FB-260722-3VXH",
+    "amount": 35677.16,
+    "type": "depósito",
+    "fromAccountId": "ext-clientes",
+    "toAccountId": "acc-004",
+    "description": "Factura Café Monteverde",
+    "channel": "abono",
+    "counterparty": "Café Monteverde"
   },
   {
     "id": "tx-0045",
@@ -2172,6 +3216,18 @@
     "counterparty": "Zara Ágora"
   },
   {
+    "id": "tx-0234",
+    "date": "2026-07-16T20:22:00.000Z",
+    "reference": "FB-260716-3PTI",
+    "amount": 1450,
+    "type": "retiro",
+    "fromAccountId": "acc-004",
+    "toAccountId": "ext-google",
+    "description": "Google Workspace",
+    "channel": "compra",
+    "counterparty": "Google Workspace"
+  },
+  {
     "id": "tx-0036",
     "date": "2026-07-16T11:22:00.000Z",
     "reference": "FB-260716-63Z0",
@@ -2182,6 +3238,18 @@
     "description": "Farmacia Carol",
     "channel": "compra",
     "counterparty": "Farmacia Carol"
+  },
+  {
+    "id": "tx-0233",
+    "date": "2026-07-16T07:25:00.000Z",
+    "reference": "FB-260716-3JPJ",
+    "amount": 20001.55,
+    "type": "depósito",
+    "fromAccountId": "ext-clientes",
+    "toAccountId": "acc-004",
+    "description": "Factura Colegio Babeque",
+    "channel": "abono",
+    "counterparty": "Colegio Babeque"
   },
   {
     "id": "tx-0034",
@@ -2208,6 +3276,42 @@
     "counterparty": "Zara Ágora"
   },
   {
+    "id": "tx-0232",
+    "date": "2026-07-14T13:17:00.000Z",
+    "reference": "FB-260714-3DLK",
+    "amount": 4299.3,
+    "type": "retiro",
+    "fromAccountId": "acc-004",
+    "toAccountId": "ext-aws",
+    "description": "Amazon Web Services",
+    "channel": "compra",
+    "counterparty": "Amazon Web Services"
+  },
+  {
+    "id": "tx-0231",
+    "date": "2026-07-14T12:33:00.000Z",
+    "reference": "FB-260714-37HL",
+    "amount": 44594.32,
+    "type": "depósito",
+    "fromAccountId": "ext-clientes",
+    "toAccountId": "acc-004",
+    "description": "Factura Hotel Caribe Azul",
+    "channel": "abono",
+    "counterparty": "Hotel Caribe Azul"
+  },
+  {
+    "id": "tx-0230",
+    "date": "2026-07-12T17:56:00.000Z",
+    "reference": "FB-260712-31DM",
+    "amount": 70828.58,
+    "type": "depósito",
+    "fromAccountId": "ext-clientes",
+    "toAccountId": "acc-004",
+    "description": "Factura Clínica Abreu",
+    "channel": "abono",
+    "counterparty": "Clínica Abreu"
+  },
+  {
     "id": "tx-0033",
     "date": "2026-07-11T15:50:00.000Z",
     "reference": "FB-260711-5LN3",
@@ -2232,6 +3336,18 @@
     "counterparty": "Jumbo"
   },
   {
+    "id": "tx-0229",
+    "date": "2026-07-10T20:04:00.000Z",
+    "reference": "FB-260710-2V9N",
+    "amount": 25311.83,
+    "type": "retiro",
+    "fromAccountId": "acc-004",
+    "toAccountId": "ext-carla",
+    "description": "Pago proveedor",
+    "channel": "transferencia",
+    "counterparty": "Carla Jiménez (freelance)"
+  },
+  {
     "id": "tx-0031",
     "date": "2026-07-10T14:56:00.000Z",
     "reference": "FB-260710-59F5",
@@ -2254,6 +3370,18 @@
     "description": "Uber",
     "channel": "compra",
     "counterparty": "Uber"
+  },
+  {
+    "id": "tx-0228",
+    "date": "2026-07-09T20:38:00.000Z",
+    "reference": "FB-260709-2P5O",
+    "amount": 3900,
+    "type": "retiro",
+    "fromAccountId": "acc-004",
+    "toAccountId": "ext-adobe",
+    "description": "Adobe Creative Cloud",
+    "channel": "compra",
+    "counterparty": "Adobe Creative Cloud"
   },
   {
     "id": "tx-0027",
@@ -2314,6 +3442,18 @@
     "description": "Shell Churchill",
     "channel": "compra",
     "counterparty": "Shell Churchill"
+  },
+  {
+    "id": "tx-0227",
+    "date": "2026-07-06T10:05:00.000Z",
+    "reference": "FB-260706-2J1P",
+    "amount": 3900,
+    "type": "retiro",
+    "fromAccountId": "acc-004",
+    "toAccountId": "ext-adobe",
+    "description": "Adobe Creative Cloud",
+    "channel": "compra",
+    "counterparty": "Adobe Creative Cloud"
   },
   {
     "id": "tx-0023",
@@ -2412,6 +3552,54 @@
     "counterparty": "Café Santo Domingo"
   },
   {
+    "id": "tx-0225",
+    "date": "2026-07-01T14:59:00.000Z",
+    "reference": "FB-260701-26TR",
+    "amount": 45000,
+    "type": "retiro",
+    "fromAccountId": "acc-004",
+    "toAccountId": "ext-alquiler",
+    "description": "Alquiler oficina",
+    "channel": "debito_automatico",
+    "counterparty": "Inmobiliaria Naco"
+  },
+  {
+    "id": "tx-0226",
+    "date": "2026-07-01T12:12:00.000Z",
+    "reference": "FB-260701-2CXQ",
+    "amount": 1500,
+    "type": "depósito",
+    "fromAccountId": "ext-mesada",
+    "toAccountId": "acc-006",
+    "description": "Mesada",
+    "channel": "abono",
+    "counterparty": "Depósito familiar"
+  },
+  {
+    "id": "tx-0224",
+    "date": "2026-07-01T09:26:00.000Z",
+    "reference": "FB-260701-20PS",
+    "amount": 29113.29,
+    "type": "depósito",
+    "fromAccountId": "ext-clientes",
+    "toAccountId": "acc-004",
+    "description": "Factura Ferretería Ochoa",
+    "channel": "abono",
+    "counterparty": "Ferretería Ochoa"
+  },
+  {
+    "id": "tx-0223",
+    "date": "2026-06-30T15:54:00.000Z",
+    "reference": "FB-260630-1ULT",
+    "amount": 168000,
+    "type": "retiro",
+    "fromAccountId": "acc-004",
+    "toAccountId": "ext-nomina",
+    "description": "Nómina empleados",
+    "channel": "transferencia",
+    "counterparty": "Nómina Estudio CM"
+  },
+  {
     "id": "tx-0015",
     "date": "2026-06-30T13:47:00.000Z",
     "reference": "FB-260630-2JNL",
@@ -2458,6 +3646,30 @@
     "description": "Nómina Grupo Ramos",
     "channel": "abono",
     "counterparty": "Grupo Ramos"
+  },
+  {
+    "id": "tx-0222",
+    "date": "2026-06-29T17:41:00.000Z",
+    "reference": "FB-260629-1OHU",
+    "amount": 4096.67,
+    "type": "retiro",
+    "fromAccountId": "acc-004",
+    "toAccountId": "ext-aws",
+    "description": "Amazon Web Services",
+    "channel": "compra",
+    "counterparty": "Amazon Web Services"
+  },
+  {
+    "id": "tx-0221",
+    "date": "2026-06-28T20:01:00.000Z",
+    "reference": "FB-260628-1IDV",
+    "amount": 1450,
+    "type": "retiro",
+    "fromAccountId": "acc-004",
+    "toAccountId": "ext-google",
+    "description": "Google Workspace",
+    "channel": "compra",
+    "counterparty": "Google Workspace"
   },
   {
     "id": "tx-0012",
@@ -2508,6 +3720,18 @@
     "counterparty": "Pedidos Ya"
   },
   {
+    "id": "tx-0220",
+    "date": "2026-06-26T07:55:00.000Z",
+    "reference": "FB-260626-1C9W",
+    "amount": 22147.58,
+    "type": "depósito",
+    "fromAccountId": "ext-clientes",
+    "toAccountId": "acc-004",
+    "description": "Factura Café Monteverde",
+    "channel": "abono",
+    "counterparty": "Café Monteverde"
+  },
+  {
     "id": "tx-0008",
     "date": "2026-06-25T17:56:00.000Z",
     "reference": "FB-260625-1CVS",
@@ -2532,6 +3756,18 @@
     "counterparty": "Farmacia Carol"
   },
   {
+    "id": "tx-0219",
+    "date": "2026-06-22T19:12:00.000Z",
+    "reference": "FB-260622-165X",
+    "amount": 49980.06,
+    "type": "depósito",
+    "fromAccountId": "ext-clientes",
+    "toAccountId": "acc-004",
+    "description": "Factura Ferretería Ochoa",
+    "channel": "abono",
+    "counterparty": "Ferretería Ochoa"
+  },
+  {
     "id": "tx-0006",
     "date": "2026-06-22T09:59:00.000Z",
     "reference": "FB-260622-10NU",
@@ -2542,6 +3778,18 @@
     "description": "Farmacia Carol",
     "channel": "compra",
     "counterparty": "Farmacia Carol"
+  },
+  {
+    "id": "tx-0218",
+    "date": "2026-06-20T19:10:00.000Z",
+    "reference": "FB-260620-101Y",
+    "amount": 64511.83,
+    "type": "depósito",
+    "fromAccountId": "ext-clientes",
+    "toAccountId": "acc-004",
+    "description": "Factura Café Monteverde",
+    "channel": "abono",
+    "counterparty": "Café Monteverde"
   },
   {
     "id": "tx-0003",

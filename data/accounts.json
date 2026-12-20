@@ -25,5 +25,32 @@
     "ownerId": "usr-001",
     "number": "9610058823",
     "alias": "Cuenta de tu tarjeta"
+  },
+  {
+    "id": "acc-004",
+    "balance": 412380.2,
+    "currency": "DOP",
+    "type": "corriente",
+    "ownerId": "usr-002",
+    "number": "9610774410",
+    "alias": "Operaciones"
+  },
+  {
+    "id": "acc-005",
+    "balance": 6840,
+    "currency": "USD",
+    "type": "ahorros",
+    "ownerId": "usr-002",
+    "number": "9600883307",
+    "alias": "Clientes exterior"
+  },
+  {
+    "id": "acc-006",
+    "balance": 15420,
+    "currency": "DOP",
+    "type": "ahorros",
+    "ownerId": "usr-003",
+    "number": "9600120934",
+    "alias": "Ahorro infantil"
   }
 ]
