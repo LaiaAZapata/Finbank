@@ -1,6 +1,8 @@
 # FinBank · Prueba técnica Frontend (React Native + Expo + TypeScript)
 
-App bancaria móvil con **un solo perfil**, sus cuentas y tarjeta, búsqueda de movimientos con filtros y paginación, detalle con comprobante descargable, transferencias con confirmación y resultado (éxito/error), activación simulada de **FinToken** y modo claro/oscuro.
+[![CI](../../actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
+
+App bancaria móvil con **selector de perfil activo** (personal, empresa y cuenta infantil), sus cuentas y tarjetas, búsqueda de movimientos con filtros y paginación, detalle con comprobante descargable, transferencias con confirmación y resultado (éxito/error), activación simulada de **FinToken** y modo claro/oscuro.
 
 | Inicio | Movimientos | Confirmar envío | Error | Modo oscuro |
 | --- | --- | --- | --- | --- |
@@ -40,7 +42,7 @@ npm run dev          # levanta JSON Server (puerto 3001) y Expo a la vez
 
 | Endpoint | Descripción |
 | --- | --- |
-| `GET /profiles/:id` | Perfil (`UserProfile`) |
+| `GET /profiles`, `GET /profiles/:id` | Perfiles disponibles / un perfil (`UserProfile`) |
 | `GET /accounts?ownerId=` | Cuentas del perfil (`Account`) |
 | `GET /cards`, `GET /beneficiaries?ownerId=` | Tarjeta de crédito y cuentas de terceros guardadas |
 | `GET /transactions/:id` | Un movimiento (`Transaction`) |
@@ -50,6 +52,14 @@ npm run dev          # levanta JSON Server (puerto 3001) y Expo a la vez
 Los datos están en [`data/`](data) (`accounts.json`, `transactions.json`, `profiles.json`, `cards.json`, `beneficiaries.json`) y se regeneran de forma determinista con `npm run mocks:generate`. Las fechas se desplazan al arrancar para que el movimiento más reciente sea siempre "ayer" y los filtros por fecha y el gráfico tengan sentido el día que se revise.
 
 ### Para probar los flujos
+
+- **Cambiar de perfil:** Perfil → *Cambiar de perfil* (o toca tu foto en Inicio). Hay tres perfiles, cada uno con sus cuentas, tarjetas y movimientos:
+
+  | Perfil | Tipo | Cuentas | Tarjeta |
+  | --- | --- | --- | --- |
+  | Claudia Martínez | Personal | Ahorros DOP, Ahorros USD, Corriente DOP | Visa •••• 4821 |
+  | Estudio Creativo CM | Empresa | Corriente DOP (Operaciones), Ahorros USD | Mastercard •••• 7305 |
+  | Mateo Martínez | Cuenta infantil | Ahorro infantil DOP (puede enviar a *Mamá*) | — |
 
 - **Primer ingreso (FinToken):** *Activar mi FinToken* → código SMS `482916` (aparece como notificación simulada) → crea un PIN de 4 dígitos (no vale 1234, 0000…) → Face ID (en web/simulador sin biometría se acepta) → código que rota cada 30 s → *Entrar*.
 - **Volver a entrar:** Perfil → *Cerrar sesión*. El token queda en el teléfono y se entra con Face ID o PIN. *Quitar FinToken de este teléfono* reinicia el flujo completo.
@@ -95,7 +105,7 @@ server/          JSON Server + rutas /transactions/search y /transfers
 | --- | --- | --- |
 | Opción A (JSON Server) **y** B (JSON en memoria) detrás del mismo puerto | La app corre sin configurar nada y también contra una API real por HTTP | Un adaptador extra (pequeño y probado) |
 | Rutas propias en JSON Server para búsqueda y transferencias | JSON Server no soporta "OR" (origen o destino) ni operaciones atómicas de saldo | Dos endpoints que no son REST puro |
-| Un solo perfil, sin selector | Es lo que pide el negocio; la sesión guarda `profileId`, así añadir perfiles sería un cambio de UI, no de arquitectura | — |
+| Perfil activo en la sesión (`profileId`) y todas las consultas con la clave del perfil | Cambiar de perfil no requiere volver a entrar; la caché de cada perfil se reutiliza al volver a él y el borrador de transferencia se descarta | Las pantallas montadas reinician su estado local (p. ej. la tarjeta visible) al cambiar |
 | Sin cuenta por defecto en transferencias | Evita enviar desde la cuenta equivocada; se elige el origen siempre (solo se preselecciona si vienes de "Transferir" de una cuenta) | Un toque más |
 | Límite diario validado solo en "el servidor" | Permite simular un error realista de negocio en el resultado | — |
 | Iconos de ingreso/egreso en vez de categorías | La app no puede saber de forma fiable la categoría del comercio | Menos color en las filas |
@@ -113,11 +123,11 @@ server/          JSON Server + rutas /transactions/search y /transfers
 | 1. Inicio: saldo, movimientos recientes, gráfico ingresos/gastos | `HomeScreen` (la tarjeta visible decide los movimientos mostrados) |
 | 2. Búsqueda: fecha/tipo/monto, buscador, lista **o grilla**, paginación | `MovementsScreen`, `FiltersSheet`, `TransactionList` (scroll infinito, botón lista/grilla) |
 | 3. Detalle: monto, fecha, tipo, descripción, cuentas, descargar comprobante | `TransactionDetailScreen` |
-| 4. Perfil y cuentas asociadas, sesión (bonus) | `ProfileScreen`, FinToken, cerrar sesión |
+| 4. Selección de perfil activo, cuentas asociadas, sesión (bonus) | `ProfileSwitcherSheet` + `useProfileSwitcher`, `ProfileScreen`, FinToken, cerrar sesión |
 | 5. Transferencias: origen/destino (propias o terceros), monto, concepto, confirmación, éxito/error | `TransferScreen`, `TransferResultScreen` |
 | 6. Responsive 320×426 / 320×470 / 480×640 | `useResponsive` (clases small/normal/large: escala tipográfica, márgenes, columnas, ancho máx.) |
 | Bonus: modo oscuro, Atomic Design, caché de consultas | Automático/Claro/Oscuro en Perfil; `components/`; TanStack Query |
-| Pruebas | 110 tests (unitarias, integración de pantallas y del flujo FinToken), ~83 % de líneas |
+| Pruebas | 117 tests (unitarias, integración de pantallas y del flujo FinToken), ~84 % de líneas; CI en GitHub Actions |
 
 **Extras fuera del enunciado** (marcados como tal): flujo de activación FinToken, pantalla *Gastos*, *Productos*, ocultar saldos, QR de cobro (decorativo). *Pagar*, *Recargar*, *Abrir cuenta* y notificaciones muestran un aviso: no forman parte de la prueba.
 
@@ -128,16 +138,20 @@ Etiquetas y roles en todos los controles, objetivos táctiles ≥ 44 pt, `access
 ## Pruebas
 
 ```bash
-npm test               # 110 tests, ~4 s
+npm test               # 117 tests, ~4 s
 npm run test:coverage
 ```
 
 - **Dominio:** formato de dinero y fechas, búsqueda/filtros/paginación, totales mensuales, reglas de transferencia, comprobante.
 - **Datos:** `HttpClient` (timeout, 404/422/503, JSON inválido), validación Zod del repositorio HTTP, `MockBank` (saldos, errores sin efectos secundarios), repositorio en memoria (latencia y fallos simulados).
-- **Estado y UI:** sesión, código FinToken, PIN, filtros, tamaños responsive, `TransactionRow`, `FiltersSheet`.
-- **Integración:** Inicio (incl. error sin conexión), Movimientos (filtros, búsqueda, vacío, navegación), Detalle, Transferencia (sin cuenta por defecto, saldo insuficiente, confirmación y éxito, rechazo por límite), Perfil y todo el onboarding.
+- **Estado y UI:** sesión y cambio de perfil, código FinToken, PIN, filtros, tamaños responsive, `TransactionRow`, `FiltersSheet`.
+- **Integración:** Inicio (incl. error sin conexión), Movimientos (filtros, búsqueda, vacío, navegación), Detalle, Transferencia (sin cuenta por defecto, saldo insuficiente, confirmación y éxito, rechazo por límite), Perfil (cambio de perfil activo), Inicio sin tarjetas y todo el onboarding.
 
 Un test de la sesión encontró una colisión del hash del PIN entre semillas consecutivas; se corrigió en el mismo commit.
+
+## CI
+
+[GitHub Actions](.github/workflows/ci.yml) corre `typecheck`, `lint` y `test:coverage` en cada push a `main` y en cada PR, y sube el reporte de cobertura como artefacto.
 
 ## Git
 
