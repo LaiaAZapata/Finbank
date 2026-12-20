@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/banner.png" alt="FinBank: tu banco, en tu bolsillo. App con React Native, Expo y TypeScript" width="100%"></p>
+
 # FinBank · Prueba técnica Frontend (React Native + Expo + TypeScript)
 
 [![CI](../../actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
