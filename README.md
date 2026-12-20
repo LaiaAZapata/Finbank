@@ -2,7 +2,9 @@
 
 # FinBank · Prueba técnica Frontend (React Native + Expo + TypeScript)
 
-[![CI](../../actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
+[![CI](../../actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml) [![Deploy web](../../actions/workflows/deploy-web.yml/badge.svg)](../../actions/workflows/deploy-web.yml)
+
+**▶ Pruébala en el navegador:** https://laiaazapata.github.io/Finbank/ (código SMS `482916`; en web la biometría se acepta sola). Para la mejor experiencia, ábrela desde el móvil o con la vista de dispositivo del navegador.
 
 App bancaria móvil con **selector de perfil activo** (personal, empresa y cuenta infantil), sus cuentas y tarjetas, búsqueda de movimientos con filtros y paginación, detalle con comprobante descargable, transferencias con confirmación y resultado (éxito/error), activación simulada de **FinToken** y modo claro/oscuro.
 
@@ -154,6 +156,10 @@ Un test de la sesión encontró una colisión del hash del PIN entre semillas co
 ## CI
 
 [GitHub Actions](.github/workflows/ci.yml) corre `typecheck`, `lint` y `test:coverage` en cada push a `main` y en cada PR, y sube el reporte de cobertura como artefacto.
+
+## Deploy
+
+[`deploy-web.yml`](.github/workflows/deploy-web.yml) exporta la versión web con `expo export` y la publica en GitHub Pages en cada push a `main`. `app.config.js` lee `EXPO_BASE_URL` para servirla bajo `/<repo>/`; en local la app sigue en la raíz. Usa los mocks en memoria (opción B), así que no necesita backend.
 
 ## Git
 
