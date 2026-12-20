@@ -5,6 +5,8 @@ module.exports = {
   moduleNameMapper: {
     '^@/(.*)$': '<rootDir>/src/$1',
   },
+  // CI runners with coverage are much slower than a laptop; integration tests render whole screens.
+  testTimeout: 20000,
   testPathIgnorePatterns: ['/node_modules/', '/.expo/'],
   collectCoverageFrom: [
     'src/**/*.{ts,tsx}',
