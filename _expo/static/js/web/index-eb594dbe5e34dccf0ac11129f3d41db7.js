@@ -1,0 +1,1 @@
+__d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),Object.defineProperty(e,"default",{enumerable:!0,get:function(){return u}});var t=r(d[0]),n=r(d[1]),o=r(d[2]);function u(){const u=(0,n.useSessionStore)(t=>!!t.profileId);return(0,o.jsx)(t.Redirect,{href:u?'/home':'/welcome'})}},774,[788,793,6]);
