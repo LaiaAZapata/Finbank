@@ -2,20 +2,20 @@ import { useEffect, useRef, useState } from 'react';
 import { useIsFetching } from '@tanstack/react-query';
 import { usePathname } from 'expo-router';
 
-/** Shortest time the loader stays up, so it reads as a transition instead of a flicker. */
-export const ROUTE_LOADER_MIN_MS = 450;
+/** Wait before showing the loader, so fast loads never flash it. */
+export const ROUTE_LOADER_DELAY_MS = 150;
 /** Longest time: after this the screen's own skeletons take over. */
 export const ROUTE_LOADER_MAX_MS = 1500;
 
 /**
- * True for a moment after every screen change, and while the new screen is still
- * fetching data (up to a cap). Never blocks touches: it only drives an overlay.
+ * True after a screen change only while that screen is loading data it has never had.
+ * Screens with cached data (TanStack Query) open instantly, with no loader; background
+ * refreshes don't show it either. Never blocks touches: it only drives an overlay.
  */
 export function useRouteLoading(): boolean {
   const pathname = usePathname();
-  const fetching = useIsFetching();
-  const [active, setActive] = useState(false);
-  const [minElapsed, setMinElapsed] = useState(true);
+  const loadingFresh = useIsFetching({ predicate: (q) => q.state.data === undefined });
+  const [armed, setArmed] = useState(false);
   const firstRender = useRef(true);
 
   useEffect(() => {
@@ -23,18 +23,15 @@ export function useRouteLoading(): boolean {
       firstRender.current = false;
       return;
     }
-    const start = setTimeout(() => {
-      setActive(true);
-      setMinElapsed(false);
-    }, 0);
-    const min = setTimeout(() => setMinElapsed(true), ROUTE_LOADER_MIN_MS);
-    const max = setTimeout(() => setActive(false), ROUTE_LOADER_MAX_MS);
+    const reset = setTimeout(() => setArmed(false), 0);
+    const arm = setTimeout(() => setArmed(true), ROUTE_LOADER_DELAY_MS);
+    const disarm = setTimeout(() => setArmed(false), ROUTE_LOADER_MAX_MS);
     return () => {
-      clearTimeout(start);
-      clearTimeout(min);
-      clearTimeout(max);
+      clearTimeout(reset);
+      clearTimeout(arm);
+      clearTimeout(disarm);
     };
   }, [pathname]);
 
-  return active && (!minElapsed || fetching > 0);
+  return armed && loadingFresh > 0;
 }
