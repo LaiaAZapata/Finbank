@@ -1,20 +1,24 @@
-import { useState } from 'react';
-import { Alert, Platform, Pressable, StyleSheet, View } from 'react-native';
-import * as Print from 'expo-print';
-import * as Sharing from 'expo-sharing';
+import { useRef, useState, type ComponentRef } from 'react';
+import { Alert, Pressable, StyleSheet, View } from 'react-native';
 import { AppText, Button, Icon, Skeleton, Surface } from '@/components/atoms';
 import { InfoRow, ScreenHeader } from '@/components/molecules';
-import { ErrorState, Screen } from '@/components/organisms';
-import { channelLabel, describeParty, directionFor, formatDateTime, formatMoney, receiptHtml, type Transaction } from '@/domain';
+import { ErrorState, ReceiptSheet, Screen } from '@/components/organisms';
+import { RECEIPT_WEB_FONTS, channelLabel, describeParty, directionFor, formatDateTime, formatMoney, receiptSvg, type ReceiptFonts } from '@/domain';
+import { RECEIPT_ACTION_LABEL, saveReceiptImage } from '@/services/receiptImage';
 import { useAccounts, useBeneficiaries, useTransaction } from '@/state';
 import { radius, useTheme } from '@/theme';
+
+/** The preview uses the app's loaded fonts (react-native-svg); the web download falls back to system fonts. */
+const APP_FONTS: ReceiptFonts = { regular: 'Poppins_400Regular', bold: 'Poppins_700Bold' };
 
 export function TransactionDetailScreen({ id, accountId }: { id: string; accountId?: string }) {
   const t = useTheme();
   const tx = useTransaction(id);
   const accounts = useAccounts();
   const beneficiaries = useBeneficiaries();
-  const [downloading, setDownloading] = useState(false);
+  const [receiptOpen, setReceiptOpen] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const previewRef = useRef<ComponentRef<typeof View>>(null);
 
   if (tx.isError) {
     return (
@@ -33,25 +37,17 @@ export function TransactionDetailScreen({ id, accountId }: { id: string; account
   const from = data ? describeParty(data.fromAccountId, ctx) : undefined;
   const to = data ? describeParty(data.toAccountId, ctx) : undefined;
 
-  const download = async (d: Transaction) => {
-    if (!from || !to) return;
-    setDownloading(true);
+  const receipt = (fonts: ReceiptFonts) => (data && from && to ? receiptSvg(data, from, to, currency, { incoming: isIn, fonts }) : '');
+
+  const save = async () => {
+    if (!data) return;
+    setSaving(true);
     try {
-      const html = receiptHtml(d, from, to, currency);
-      if (Platform.OS === 'web') {
-        await Print.printAsync({ html });
-      } else {
-        const { uri } = await Print.printToFileAsync({ html });
-        if (await Sharing.isAvailableAsync()) {
-          await Sharing.shareAsync(uri, { mimeType: 'application/pdf', dialogTitle: 'Comprobante FinBank', UTI: 'com.adobe.pdf' });
-        } else {
-          Alert.alert('Recibo listo', 'Guardamos el PDF del comprobante en tu dispositivo.');
-        }
-      }
+      await saveReceiptImage({ viewRef: previewRef, svg: receipt(RECEIPT_WEB_FONTS), fileName: `comprobante-${data.reference ?? data.id}` });
     } catch {
-      Alert.alert('No pudimos generar el recibo', 'Inténtalo de nuevo en un momento.');
+      Alert.alert('No pudimos guardar el comprobante', 'Inténtalo de nuevo en un momento.');
     } finally {
-      setDownloading(false);
+      setSaving(false);
     }
   };
 
@@ -101,7 +97,7 @@ export function TransactionDetailScreen({ id, accountId }: { id: string; account
       </Surface>
       {data ? (
         <View style={styles.actions}>
-          <Button label="Descargar recibo" icon="download" loading={downloading} onPress={() => void download(data)} fullWidth testID="download-receipt" />
+          <Button label="Descargar recibo" icon="download" onPress={() => setReceiptOpen(true)} fullWidth testID="download-receipt" />
           <Pressable
             accessibilityRole="link"
             onPress={() => Alert.alert('Reportar un problema', 'Te contactaremos en menos de 24 horas sobre este movimiento. (Simulado)')}
@@ -113,6 +109,17 @@ export function TransactionDetailScreen({ id, accountId }: { id: string; account
             </AppText>
           </Pressable>
         </View>
+      ) : null}
+      {data ? (
+        <ReceiptSheet
+          ref={previewRef}
+          visible={receiptOpen}
+          onClose={() => setReceiptOpen(false)}
+          svg={receipt(APP_FONTS)}
+          actionLabel={RECEIPT_ACTION_LABEL}
+          saving={saving}
+          onSave={() => void save()}
+        />
       ) : null}
     </Screen>
   );

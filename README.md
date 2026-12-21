@@ -25,7 +25,7 @@ Tu banco en el teléfono: miras tus saldos de un vistazo, encuentras cualquier m
 
 **Encontrar cualquier movimiento.** Buscas por comercio o concepto y filtras por ingresos o gastos, fecha (presets o un rango propio) y monto. La lista carga más resultados a medida que bajas, y la puedes ver como lista o como grilla.
 
-**Revisar el detalle y guardar el comprobante.** Cada movimiento muestra monto, fecha, tipo, descripción y las cuentas involucradas, y el comprobante se descarga en PDF o se comparte.
+**Revisar el detalle y guardar el comprobante.** Cada movimiento muestra monto, fecha, tipo, descripción y las cuentas involucradas, y el comprobante sale como una imagen con el diseño de FinBank, lista para guardar o mandar por WhatsApp.
 
 **Enviar dinero.** Eliges desde qué cuenta sale (nunca hay una cuenta por defecto, así no te equivocas), a quién va (tus cuentas o contactos guardados), el monto y el concepto. Confirmas en una hoja inferior y ves el resultado al momento, tanto si sale bien como si el banco lo rechaza.
 
@@ -132,7 +132,7 @@ server/        JSON Server, que reutiliza las mismas reglas de domain/
 | El límite diario lo valida el servidor | Permite mostrar un rechazo real del banco | — |
 | Iconos de entrada/salida en vez de categorías | La app no puede saber con certeza la categoría de un comercio | Menos color en las filas |
 | Hojas inferiores con el `Modal` de React Native | Sin dependencias nativas extra, funciona en Expo Go | No se cierran arrastrando |
-| Comprobante con `expo-print` + `expo-sharing` | PDF real en el dispositivo, sin backend | — |
+| Comprobante como imagen a partir de un SVG (`receiptSvg`) | Un solo diseño para la vista previa y la descarga: en web se dibuja en un canvas y en el teléfono se captura con `react-native-view-shot` y se comparte | En web usa fuentes del sistema en lugar de Poppins |
 </details>
 
 ### Calidad

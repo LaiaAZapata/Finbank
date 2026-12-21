@@ -85,6 +85,18 @@ describe('Transaction detail (integration)', () => {
     expect(screen.getByTestId('download-receipt')).toBeTruthy();
   });
 
+  it('previews the styled receipt and saves it as an image', async () => {
+    const { captureRef } = jest.requireMock('react-native-view-shot') as { captureRef: jest.Mock };
+    const { shareAsync } = jest.requireMock('expo-sharing') as { shareAsync: jest.Mock };
+    await renderWithProviders(<TransactionDetailScreen id="tx-0217" accountId="acc-001" />);
+    await fireEvent.press(await screen.findByTestId('download-receipt'));
+    expect(await screen.findByTestId('receipt-sheet')).toBeTruthy();
+    expect(screen.getByTestId('receipt-preview')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('save-receipt'));
+    await waitFor(() => expect(shareAsync).toHaveBeenCalledWith('file:///tmp/receipt.png', expect.objectContaining({ mimeType: 'image/png' })));
+    expect(captureRef).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ format: 'png', width: 1080, height: 1560 }));
+  });
+
   it('shows not found for unknown ids', async () => {
     await renderWithProviders(<TransactionDetailScreen id="nope" />);
     expect(await screen.findByText('No lo encontramos')).toBeTruthy();
