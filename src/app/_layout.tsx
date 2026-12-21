@@ -12,9 +12,7 @@ import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { RouteLoader } from '@/components/organisms';
 import { createRepository } from '@/data';
-import { useRouteLoading } from '@/hooks/useRouteLoading';
 import { createQueryClient, RepositoryProvider, useSessionStore } from '@/state';
 import { ThemeProvider, useTheme } from '@/theme';
 
@@ -56,7 +54,6 @@ export default function RootLayout() {
 function ThemedStack() {
   const t = useTheme();
   const signedIn = useSessionStore((s) => !!s.profileId);
-  const navigating = useRouteLoading();
   return (
     <>
       <StatusBar style={t.scheme === 'dark' ? 'light' : 'dark'} />
@@ -79,7 +76,6 @@ function ThemedStack() {
           <Stack.Screen name="onboarding/done" options={{ gestureEnabled: false }} />
         </Stack.Protected>
       </Stack>
-      <RouteLoader visible={navigating} />
     </>
   );
 }

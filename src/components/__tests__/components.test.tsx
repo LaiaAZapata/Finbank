@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { Money } from '@/components/atoms';
 import { TransactionRow } from '@/components/molecules';
-import { FiltersSheet, RouteLoader, groupByDay } from '@/components/organisms';
+import { FiltersSheet, groupByDay } from '@/components/organisms';
 import type { Transaction } from '@/domain';
 import { EMPTY_FILTERS } from '@/hooks/useTransactionFilters';
 import { usePreferencesStore } from '@/state/preferencesStore';
@@ -100,16 +100,5 @@ describe('FiltersSheet', () => {
   it('has no account filter (the account was chosen before)', async () => {
     await setup();
     expect(screen.queryByText(/Cuenta/)).toBeNull();
-  });
-});
-
-describe('RouteLoader', () => {
-  it('announces loading while visible and hides from screen readers otherwise', async () => {
-    const view = await renderWithProviders(<RouteLoader visible />);
-    expect(screen.getByLabelText('Cargando')).toBeTruthy();
-    expect(screen.getByTestId('route-loader').props.pointerEvents).toBe('none');
-    await view.rerender(<RouteLoader visible={false} />);
-    expect(screen.queryByLabelText('Cargando')).toBeNull();
-    expect(screen.getByTestId('route-loader', { includeHiddenElements: true }).props.importantForAccessibility).toBe('no-hide-descendants');
   });
 });
